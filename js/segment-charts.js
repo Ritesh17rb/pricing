@@ -29,7 +29,7 @@ export function renderSegmentKPICards(containerId, aggregatedKPIs) {
 
     const kpiData = [
         {
-            label: 'Total Subscribers',
+            label: 'Total Customers',
             value: safeNumber(aggregatedKPIs.total_subscribers, 0).toLocaleString(),
             icon: 'bi-people-fill',
             color: '#667eea'
@@ -267,7 +267,7 @@ export function renderSegmentElasticityHeatmap(containerId, tier, filters = {}, 
                                 axis === 'monetization' ? 'ARPU' : 'CAC Sensitivity'}:</strong>
                         ${axis === 'engagement' ? (d.kpi * 100).toFixed(2) + '%' :
                           axis === 'monetization' ? '$' + d.kpi.toFixed(2) : d.kpi.toFixed(2)}<br>
-                        <strong>Subscribers:</strong> ${d.subscribers.toLocaleString()}
+                        <strong>Customers:</strong> ${d.subscribers.toLocaleString()}
                     </div>
                 `);
         })
@@ -632,7 +632,7 @@ export function render3AxisRadialChart(containerId, tier, highlightSegment = nul
                     <strong>${segmentInfo}</strong><br>
                     <em class="text-white-50" style="font-size: 11px;">${segmentSummary}</em><br>
                     <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.2);">
-                        <strong>Subscribers:</strong> ${d.subscriber_count.toLocaleString()}<br>
+                        <strong>Customers:</strong> ${d.subscriber_count.toLocaleString()}<br>
                         <strong>Churn Rate:</strong> ${(d.avg_churn_rate * 100).toFixed(2)}%<br>
                         <strong>ARPU:</strong> $${d.avg_arpu.toFixed(2)}
                     </div>
@@ -680,7 +680,7 @@ export function render3AxisRadialChart(containerId, tier, highlightSegment = nul
         .attr('y', 25)
         .attr('font-size', '10px')
         .attr('fill', '#666')
-        .text('Circle Size: Subscribers');
+        .text('Circle Size: Customers');
 
     [1000, 5000, 10000].forEach((count, i) => {
         const r = radiusScale(count);
@@ -856,7 +856,7 @@ export function renderSegmentScatterPlot(containerId, tier) {
                 .style('top', y - 20 + 'px')
                 .html(`
                     <strong>${window.segmentEngine.formatCompositeKey(d.compositeKey)}</strong><br>
-                    Subscribers: ${d.subscribers.toLocaleString()}<br>
+                    Customers: ${d.subscribers.toLocaleString()}<br>
                     Elasticity: ${d.elasticity.toFixed(2)}<br>
                     Churn: ${(d.churn_rate * 100).toFixed(2)}%<br>
                     ARPU: $${d.arpu.toFixed(2)}

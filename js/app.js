@@ -1,6 +1,6 @@
 /**
  * Main Application Module
- * Orchestrates the Discovery+ Price Elasticity POC
+ * Orchestrates the Supergoop Seasonal Promotion POC
  *
  * Dependencies: data-loader.js, scenario-engine.js, charts.js
  */
@@ -302,20 +302,20 @@ async function loadKPIs() {
     });
 
     // Calculate totals
-    const totalSubs = Object.values(latestWeek).reduce((sum, d) => sum + d.active_subscribers, 0);
+    const totalSubs = Object.values(latestWeek).reduce((sum, d) => sum + d.active_customers, 0);
     const totalRevenue = Object.values(latestWeek).reduce((sum, d) => sum + d.revenue, 0) * 4; // Weekly to monthly
     const avgARPU = totalRevenue / totalSubs;
     const avgChurn = Object.values(latestWeek).reduce((sum, d) => sum + d.churn_rate, 0) / 2;
 
     // Update KPI cards
-    document.getElementById('kpi-subscribers').textContent = formatNumber(totalSubs);
+    document.getElementById('kpi-customers').textContent = formatNumber(totalSubs);
     document.getElementById('kpi-revenue').textContent = formatCurrency(totalRevenue);
     document.getElementById('kpi-arpu').textContent = formatCurrency(avgARPU);
     // avgChurn is already a decimal (0.05 = 5%), formatPercent will multiply by 100
     document.getElementById('kpi-churn').textContent = formatPercent(avgChurn);
 
     // Note: Change indicators would require comparing to previous week
-    document.getElementById('kpi-subscribers-change').textContent = '+2.3%';
+    document.getElementById('kpi-customers-change').textContent = '+2.3%';
     document.getElementById('kpi-revenue-change').textContent = '+1.8%';
     document.getElementById('kpi-arpu-change').textContent = '$6.89';
     document.getElementById('kpi-churn-change').textContent = '4.2%';
@@ -360,18 +360,18 @@ async function updateElasticityAnalysis(result) {
           name: 'Ad-Lite',
           elasticity: params.tiers.ad_supported.base_elasticity,
           currentPrice: 5.99,
-          currentSubs: latestWeek.ad_supported.active_subscribers,
+          currentSubs: latestWeek.ad_supported.active_customers,
           newPrice: affectedTier === 'ad_supported' ? scenarioPrice : null,
-          newSubs: affectedTier === 'ad_supported' ? result.forecasted.subscribers : null,
+          newSubs: affectedTier === 'ad_supported' ? result.forecasted.customers : null,
           color: '#dc3545'
         },
         {
           name: 'Ad-Free',
           elasticity: params.tiers.ad_free.base_elasticity,
           currentPrice: 9.99,
-          currentSubs: latestWeek.ad_free.active_subscribers,
+          currentSubs: latestWeek.ad_free.active_customers,
           newPrice: affectedTier === 'ad_free' ? scenarioPrice : null,
-          newSubs: affectedTier === 'ad_free' ? result.forecasted.subscribers : null,
+          newSubs: affectedTier === 'ad_free' ? result.forecasted.customers : null,
           color: '#ffc107'
         },
         
@@ -403,14 +403,14 @@ async function loadElasticityAnalytics() {
           name: 'Ad-Lite',
           elasticity: params.tiers.ad_supported.base_elasticity,
           currentPrice: 5.99,
-          currentSubs: latestWeek.ad_supported.active_subscribers,
+          currentSubs: latestWeek.ad_supported.active_customers,
           color: '#dc3545'
         },
         {
           name: 'Ad-Free',
           elasticity: params.tiers.ad_free.base_elasticity,
           currentPrice: 9.99,
-          currentSubs: latestWeek.ad_free.active_subscribers,
+          currentSubs: latestWeek.ad_free.active_customers,
           color: '#ffc107'
         },
         
@@ -458,7 +458,7 @@ async function initializeChatContext() {
       latestWeek[tier] = tierData[tierData.length - 1];
     });
 
-    const totalSubs = Object.values(latestWeek).reduce((sum, d) => sum + d.active_subscribers, 0);
+    const totalSubs = Object.values(latestWeek).reduce((sum, d) => sum + d.active_customers, 0);
     const totalRevenue = Object.values(latestWeek).reduce((sum, d) => sum + d.revenue, 0) * 4;
     const avgChurn = Object.values(latestWeek).reduce((sum, d) => sum + d.churn_rate, 0) / 2;
 
@@ -481,7 +481,7 @@ async function initializeChatContext() {
 
       // Business context
       businessContext: {
-        currentSubscribers: totalSubs,
+        currentCustomers: totalSubs,
         currentRevenue: totalRevenue,
         currentChurn: avgChurn,
         elasticityByTier: {
@@ -505,12 +505,12 @@ async function initializeChatContext() {
           ]
         },
         tierMix: currentResult ? {
-          description: "Baseline vs Forecasted subscriber distribution across tiers",
+          description: "Baseline vs Forecasted customer distribution across tiers",
           baseline: currentResult.baseline,
           forecasted: currentResult.forecasted
         } : null,
         forecast: currentResult ? {
-          description: "12-month subscriber forecast with 90% confidence intervals",
+          description: "12-month customer forecast with 90% confidence intervals",
           timeSeries: currentResult.time_series
         } : null
       }),
@@ -549,11 +549,11 @@ async function initializeChatContext() {
               forecasted: result.forecasted.revenue,
               baseline: result.baseline.revenue
             },
-            subscribers: {
-              change_pct: result.delta.subscribers_pct,
-              change_amount: result.delta.subscribers,
-              forecasted: result.forecasted.subscribers,
-              baseline: result.baseline.subscribers
+            customers: {
+              change_pct: result.delta.customers_pct,
+              change_amount: result.delta.customers,
+              forecasted: result.forecasted.customers,
+              baseline: result.baseline.customers
             },
             churn: {
               change_pct: result.delta.churn_rate_pct,
@@ -569,7 +569,7 @@ async function initializeChatContext() {
 
           // Trade-offs
           tradeoffs: {
-            revenue_vs_subscribers: `${result.delta.revenue_pct >= 0 ? 'Gain' : 'Loss'} ${Math.abs(result.delta.revenue_pct).toFixed(1)}% revenue, ${result.delta.subscribers_pct >= 0 ? 'gain' : 'lose'} ${Math.abs(result.delta.subscribers_pct).toFixed(1)}% subscribers`,
+            revenue_vs_customers: `${result.delta.revenue_pct >= 0 ? 'Gain' : 'Loss'} ${Math.abs(result.delta.revenue_pct).toFixed(1)}% revenue, ${result.delta.customers_pct >= 0 ? 'gain' : 'lose'} ${Math.abs(result.delta.customers_pct).toFixed(1)}% customers`,
             price_sensitivity: result.elasticity < -2.0 ? 'High' : result.elasticity < -1.5 ? 'Medium' : 'Low'
           },
 
@@ -582,7 +582,7 @@ async function initializeChatContext() {
           // Time series forecast
           forecast_12m: result.time_series,
 
-          summary: `${result.scenario_name} analysis: Revenue ${result.delta.revenue_pct >= 0 ? 'increases' : 'decreases'} by ${Math.abs(result.delta.revenue_pct).toFixed(1)}% while subscribers ${result.delta.subscribers_pct >= 0 ? 'grow' : 'decline'} by ${Math.abs(result.delta.subscribers_pct).toFixed(1)}%. Churn ${result.delta.churn_rate_pct >= 0 ? 'increases' : 'decreases'} by ${Math.abs(result.delta.churn_rate_pct).toFixed(1)}%.`
+          summary: `${result.scenario_name} analysis: Revenue ${result.delta.revenue_pct >= 0 ? 'increases' : 'decreases'} by ${Math.abs(result.delta.revenue_pct).toFixed(1)}% while customers ${result.delta.customers_pct >= 0 ? 'grow' : 'decline'} by ${Math.abs(result.delta.customers_pct).toFixed(1)}%. Churn ${result.delta.churn_rate_pct >= 0 ? 'increases' : 'decreases'} by ${Math.abs(result.delta.churn_rate_pct).toFixed(1)}%.`
         };
 
         return interpretation;
@@ -595,13 +595,13 @@ async function initializeChatContext() {
             strategy: 'Price increase on lower-elasticity tier',
             tier: 'ad_free',
             priceChange: +1.00,
-            rationale: 'Ad-Free has lower elasticity than Ad-Lite, so moderate increases reduce subscriber loss'
+            rationale: 'Ad-Free has lower elasticity than Ad-Lite, so moderate increases reduce customer loss'
           },
-          grow_subscribers: {
+          grow_customers: {
             strategy: 'Aggressive promotion on high-elasticity tier',
             tier: 'ad_supported',
             priceChange: -2.00,
-            rationale: 'Ad-Lite has highest elasticity (-2.1), so discounts drive maximum subscriber growth'
+            rationale: 'Ad-Lite has highest elasticity (-2.1), so discounts drive maximum customer growth'
           },
           reduce_churn: {
             strategy: 'Moderate price decrease to improve value perception',
@@ -657,18 +657,18 @@ async function initializeChatContext() {
               `Ad-Lite (elasticity ${elasticityParams.tiers.ad_supported.base_elasticity}): Most price-sensitive`,
               `Ad-Free (elasticity ${elasticityParams.tiers.ad_free.base_elasticity}): Moderately price-sensitive`
             ],
-            insights: 'Use this to identify optimal price points for each tier. Flatter curves allow for price increases with minimal subscriber loss.'
+            insights: 'Use this to identify optimal price points for each tier. Flatter curves allow for price increases with minimal customer loss.'
           },
           tier_mix: currentResult ? {
             name: 'Tier Mix: Baseline vs Forecasted',
-            description: 'Compares current vs forecasted subscriber distribution across tiers',
+            description: 'Compares current vs forecasted customer distribution across tiers',
             baseline: currentResult.baseline,
             forecasted: currentResult.forecasted,
             interpretation: `Scenario "${currentResult.scenario_name}" shifts tier distribution. Revenue impact depends on tier ARPU differences.`
           } : null,
           forecast: currentResult ? {
             name: '12-Month Subscriber Forecast',
-            description: 'Projects subscriber count over 12 months with 90% confidence intervals',
+            description: 'Projects customer count over 12 months with 90% confidence intervals',
             timeSeries: currentResult.time_series,
             interpretation: 'Confidence intervals widen over time due to increasing uncertainty. Use for medium-term planning (3-6 months most reliable).'
           } : null,
@@ -676,8 +676,8 @@ async function initializeChatContext() {
             name: 'Elasticity Heatmap by Cohort',
             description: 'Shows how price sensitivity varies by customer tenure and tier',
             interpretation: [
-              'New subscribers (0-3mo) are typically more price-sensitive',
-              'Tenured subscribers (12+mo) show lower elasticity (more loyal)',
+              'New customers (0-3mo) are typically more price-sensitive',
+              'Tenured customers (12+mo) show lower elasticity (more loyal)',
               'This guides targeted pricing strategies by segment'
             ]
           }
@@ -722,25 +722,25 @@ async function initializeChatContext() {
             id: r.scenario_id,
             name: r.scenario_name,
             revenue_pct: r.delta.revenue_pct,
-            subscribers_pct: r.delta.subscribers_pct,
+            customers_pct: r.delta.customers_pct,
             churn_pct: r.delta.churn_rate_pct,
             arpu_pct: r.delta.arpu_pct
           })),
 
           best_for: {
             revenue: results.reduce((best, r) => r.delta.revenue_pct > best.delta.revenue_pct ? r : best).scenario_name,
-            subscribers: results.reduce((best, r) => r.delta.subscribers_pct > best.delta.subscribers_pct ? r : best).scenario_name,
+            customers: results.reduce((best, r) => r.delta.customers_pct > best.delta.customers_pct ? r : best).scenario_name,
             churn: results.reduce((best, r) => r.delta.churn_rate_pct < best.delta.churn_rate_pct ? r : best).scenario_name,
             arpu: results.reduce((best, r) => r.delta.arpu_pct > best.delta.arpu_pct ? r : best).scenario_name
           },
 
           tradeoffs: results.map(r => ({
             scenario: r.scenario_name,
-            tradeoff: `Revenue ${r.delta.revenue_pct >= 0 ? '+' : ''}${r.delta.revenue_pct.toFixed(1)}% vs Subscribers ${r.delta.subscribers_pct >= 0 ? '+' : ''}${r.delta.subscribers_pct.toFixed(1)}%`,
-            risk_level: r.warnings && r.warnings.length > 0 ? 'High' : Math.abs(r.delta.subscribers_pct) > 10 ? 'Medium' : 'Low'
+            tradeoff: `Revenue ${r.delta.revenue_pct >= 0 ? '+' : ''}${r.delta.revenue_pct.toFixed(1)}% vs Customers ${r.delta.customers_pct >= 0 ? '+' : ''}${r.delta.customers_pct.toFixed(1)}%`,
+            risk_level: r.warnings && r.warnings.length > 0 ? 'High' : Math.abs(r.delta.customers_pct) > 10 ? 'Medium' : 'Low'
           })),
 
-          recommendation: `Best scenario depends on business priority. For revenue: ${results.reduce((best, r) => r.delta.revenue_pct > best.delta.revenue_pct ? r : best).scenario_name}. For growth: ${results.reduce((best, r) => r.delta.subscribers_pct > best.delta.subscribers_pct ? r : best).scenario_name}.`
+          recommendation: `Best scenario depends on business priority. For revenue: ${results.reduce((best, r) => r.delta.revenue_pct > best.delta.revenue_pct ? r : best).scenario_name}. For growth: ${results.reduce((best, r) => r.delta.customers_pct > best.delta.customers_pct ? r : best).scenario_name}.`
         };
 
         return comparison;
@@ -1010,7 +1010,7 @@ function compareScenarios() {
 
     return {
       name: s.scenario_name || 'Unnamed Scenario',
-      subscribers_pct: s.delta?.subscribers_pct || 0,
+      customers_pct: s.delta?.customers_pct || 0,
       revenue_pct: s.delta?.revenue_pct || 0,
       arpu_pct: s.delta?.arpu_pct || 0,
       churn_pct: churnPct
@@ -1033,7 +1033,7 @@ function compareScenarios() {
       name: s.scenario_name || 'Unnamed Scenario',
       dimensions: {
         revenue: s.delta?.revenue_pct || 0,
-        growth: s.delta?.subscribers_pct || 0,
+        growth: s.delta?.customers_pct || 0,
         arpu: s.delta?.arpu_pct || 0,
         churn: churnPct,
         cltv: cltvPct
@@ -1430,9 +1430,9 @@ function renderSegmentComparisonTable() {
   // Aggregate by axis
   const comparisonData = axisSegments.map(segmentId => {
     const matching = segments.filter(s => s[axis] === segmentId);
-    const totalSubs = matching.reduce((sum, s) => sum + parseInt(s.subscriber_count), 0);
-    const avgChurn = matching.reduce((sum, s) => sum + (parseFloat(s.avg_churn_rate) * parseInt(s.subscriber_count)), 0) / totalSubs;
-    const avgArpu = matching.reduce((sum, s) => sum + (parseFloat(s.avg_arpu) * parseInt(s.subscriber_count)), 0) / totalSubs;
+    const totalSubs = matching.reduce((sum, s) => sum + parseInt(s.customer_count), 0);
+    const avgChurn = matching.reduce((sum, s) => sum + (parseFloat(s.avg_churn_rate) * parseInt(s.customer_count)), 0) / totalSubs;
+    const avgArpu = matching.reduce((sum, s) => sum + (parseFloat(s.avg_arpu) * parseInt(s.customer_count)), 0) / totalSubs;
 
     // Get elasticity from segment_elasticity.json (with cohort multiplier applied)
     const elasticity = window.segmentEngine.getElasticity(tier, matching[0].compositeKey, axis);
@@ -1467,7 +1467,7 @@ function renderSegmentComparisonTable() {
     return {
       segment: segmentId,
       label: window.segmentEngine.formatSegmentLabel(segmentId),
-      subscribers: totalSubs,
+      customers: totalSubs,
       churn_rate: avgChurn,
       arpu: avgArpu,
       elasticity: elasticity || -2.0,
@@ -1479,7 +1479,7 @@ function renderSegmentComparisonTable() {
   comparisonData.sort((a, b) => {
     switch(sortBy) {
       case 'elasticity': return a.elasticity - b.elasticity;
-      case 'subscribers': return b.subscribers - a.subscribers;
+      case 'customers': return b.customers - a.customers;
       case 'churn': return b.churn_rate - a.churn_rate;
       case 'arpu': return b.arpu - a.arpu;
       default: return 0;
@@ -1493,7 +1493,7 @@ function renderSegmentComparisonTable() {
       <thead class="table-light">
         <tr>
           <th>Segment</th>
-          <th class="text-end">Subscribers</th>
+          <th class="text-end">Customers</th>
           <th class="text-end">Churn Rate</th>
           <th class="text-end">ARPU</th>
           <th class="text-end">Elasticity</th>
@@ -1504,7 +1504,7 @@ function renderSegmentComparisonTable() {
         ${comparisonData.map(d => `
           <tr>
             <td><strong>${d.label}</strong></td>
-            <td class="text-end">${formatNumber(d.subscribers)}</td>
+            <td class="text-end">${formatNumber(d.customers)}</td>
             <td class="text-end">${formatPercent(d.churn_rate, 2)}</td>
             <td class="text-end">${formatCurrency(d.arpu)}</td>
             <td class="text-end">
@@ -1650,9 +1650,9 @@ function applyFilterPreset(preset) {
         .map(s => s.monetization);
       break;
     case 'large':
-      // Large subscriber count (> 2000)
+      // Large customer count (> 2000)
       targetSegments = segments
-        .filter(s => parseInt(s.subscriber_count) > 2000)
+        .filter(s => parseInt(s.customer_count) > 2000)
         .map(s => s.acquisition);
       break;
   }
@@ -1728,7 +1728,7 @@ function updateFilterSummary() {
   const filteredSegments = window.segmentEngine.filterSegments(filters);
   const tierSegments = filteredSegments.filter(s => s.tier === tier);
 
-  const totalSubs = tierSegments.reduce((sum, s) => sum + parseInt(s.subscriber_count || 0), 0);
+  const totalSubs = tierSegments.reduce((sum, s) => sum + parseInt(s.customer_count || 0), 0);
 
   const statsElement = document.getElementById('filter-stats');
   if (tierSegments.length === window.segmentEngine.getSegmentsForTier(tier).length) {
@@ -1736,7 +1736,7 @@ function updateFilterSummary() {
   } else {
     statsElement.innerHTML = `
       ${tierSegments.length} segments,
-      ${totalSubs.toLocaleString()} subscribers
+      ${totalSubs.toLocaleString()} customers
     `;
   }
 }
@@ -1754,7 +1754,7 @@ function exportSegmentsToCSV() {
     'Acquisition',
     'Engagement',
     'Monetization',
-    'Subscribers',
+    'Customers',
     'Churn Rate',
     'ARPU',
     'Elasticity'
@@ -1767,7 +1767,7 @@ function exportSegmentsToCSV() {
       seg.acquisition,
       seg.engagement,
       seg.monetization,
-      seg.subscriber_count,
+      seg.customer_count,
       seg.avg_churn_rate,
       seg.avg_arpu,
       elasticity
@@ -2336,8 +2336,8 @@ function displayResultsInTabs(result, isRedisplay = false) {
     baseline_revenue: result.baseline.revenue,
     forecasted_revenue: result.forecasted.revenue,
     delta_revenue: result.delta.revenue,
-    baseline_subs: result.baseline.subscribers,
-    forecasted_subs: result.forecasted.activeSubscribers || result.forecasted.subscribers
+    baseline_subs: result.baseline.customers,
+    forecasted_subs: result.forecasted.activeCustomers || result.forecasted.customers
   });
 
   // Store in all simulation results for chatbot access
@@ -2362,9 +2362,9 @@ function displayResultsInTabs(result, isRedisplay = false) {
 
   // Display KPI cards
   const container = document.getElementById('result-cards-models');
-  const subscribers = result.forecasted.activeSubscribers || result.forecasted.subscribers;
-  const deltaSubscribers = result.delta.subscribers;
-  const deltaSubscribersPct = result.delta.subscribers_pct;
+  const customers = result.forecasted.activeCustomers || result.forecasted.customers;
+  const deltaCustomers = result.delta.customers;
+  const deltaCustomersPct = result.delta.customers_pct;
 
   // Calculate Payback Metrics (RFP Slide 15-16)
   const acquisitionPayback = calculateAcquisitionPayback(result);
@@ -2375,22 +2375,22 @@ function displayResultsInTabs(result, isRedisplay = false) {
     model_type: result.model_type,
     forecasted_revenue: result.forecasted.revenue,
     delta_revenue: result.delta.revenue,
-    subscribers: subscribers,
+    customers: customers,
     container_exists: !!container,
-    delta_new_subscribers: result.delta?.new_subscribers,
-    delta_new_subscribers_pct: result.delta?.new_subscribers_pct,
-    forecasted_new_subscribers: result.forecasted?.new_subscribers
+    delta_new_customers: result.delta?.new_customers,
+    delta_new_customers_pct: result.delta?.new_customers_pct,
+    forecasted_new_customers: result.forecasted?.new_customers
   });
 
   container.innerHTML = `
     <div class="col-md-3">
       <div class="card">
         <div class="card-body text-center">
-          <div class="text-muted small">Subscribers</div>
-          <div class="h4 mb-1">${formatNumber(subscribers)}</div>
-          <div class="small ${deltaSubscribers >= 0 ? 'text-success' : 'text-danger'}">
-            ${deltaSubscribers >= 0 ? '+' : ''}${formatNumber(deltaSubscribers)}
-            (${formatPercent(deltaSubscribersPct, 1)})
+          <div class="text-muted small">Customers</div>
+          <div class="h4 mb-1">${formatNumber(customers)}</div>
+          <div class="small ${deltaCustomers >= 0 ? 'text-success' : 'text-danger'}">
+            ${deltaCustomers >= 0 ? '+' : ''}${formatNumber(deltaCustomers)}
+            (${formatPercent(deltaCustomersPct, 1)})
           </div>
         </div>
       </div>
@@ -2531,24 +2531,24 @@ function renderRevenueChartInTabs(result) {
 }
 
 /**
- * Render subscriber chart in tabs
+ * Render customer chart in tabs
  */
 function renderSubscriberChartInTabs(result) {
-  const ctx = document.getElementById('subscriber-chart-models');
+  const ctx = document.getElementById('customer-chart-models');
 
-  if (window.subscriberChartModels) {
-    window.subscriberChartModels.destroy();
+  if (window.customerChartModels) {
+    window.customerChartModels.destroy();
   }
 
-  window.subscriberChartModels = new Chart(ctx, {
+  window.customerChartModels = new Chart(ctx, {
     type: 'bar',
     data: {
       labels: ['Baseline', 'Scenario'],
       datasets: [{
-        label: 'Subscribers',
+        label: 'Customers',
         data: [
-          result.baseline.activeSubscribers || result.baseline.subscribers,
-          result.forecasted.activeSubscribers || result.forecasted.subscribers
+          result.baseline.activeCustomers || result.baseline.customers,
+          result.forecasted.activeCustomers || result.forecasted.customers
         ],
         backgroundColor: ['rgba(108, 117, 125, 0.8)', 'rgba(13, 110, 253, 0.8)']
       }]
@@ -3042,9 +3042,9 @@ function displayTop3Scenarios(top3) {
                   </span>
                 </div>
                 <div class="col-6">
-                  <strong>Subscribers:</strong>
-                  <span class="${scenario.delta.subscribers >= 0 ? 'text-success' : 'text-danger'}">
-                    ${scenario.delta.subscribers >= 0 ? '+' : ''}${formatPercent(scenario.delta.subscribers_pct, 1)}
+                  <strong>Customers:</strong>
+                  <span class="${scenario.delta.customers >= 0 ? 'text-success' : 'text-danger'}">
+                    ${scenario.delta.customers >= 0 ? '+' : ''}${formatPercent(scenario.delta.customers_pct, 1)}
                   </span>
                 </div>
                 <div class="col-6">

@@ -8,7 +8,7 @@ import { loadElasticityParams, loadWeeklyAggregated } from './data-loader.js';
 // Chart instance
 let migrationChartSimple = null;
 
-// Migration parameters (loaded from elasticity-params.json and weekly_aggregated.csv)
+// Migration parameters (loaded from elasticity-params.json and channel_weekly.csv)
 let migrationParams = null;
 
 // Cohort data for asymmetry factors

@@ -46,7 +46,7 @@ let conversationHistory = [];
 let dataContext = null;
 
 // Default system prompt template
-const DEFAULT_SYSTEM_PROMPT = `You are the Scenario Analysis Assistant for the Discovery+ Price Elasticity Dashboard.
+const DEFAULT_SYSTEM_PROMPT = `You are the Scenario Analysis Assistant for the Supergoop Seasonal Promotion Dashboard.
 
 **Your Role:**
 - Interpret scenario simulation results and provide business insights
@@ -60,9 +60,9 @@ const DEFAULT_SYSTEM_PROMPT = `You are the Scenario Analysis Assistant for the D
 - Monthly Revenue: {currentRevenue}
 - Average Churn Rate: {currentChurn}
 
-**Price Elasticity by Tier:**
-- Ad-Lite ($5.99/mo): {elasticityAdSupported} (Most price-sensitive)
-- Ad-Free ($9.99/mo): {elasticityAdFree} (Moderately elastic)
+**Price Elasticity by Channel Group:**
+- Mass Channel Group ($5.99 eq.): {elasticityAdSupported} (Most price-sensitive)
+- Prestige Channel Group ($9.99 eq.): {elasticityAdFree} (Moderately elastic)
 
 **Available Scenarios:**
 {availableScenarios}
@@ -81,11 +81,11 @@ const DEFAULT_SYSTEM_PROMPT = `You are the Scenario Analysis Assistant for the D
 
 **Available Tools:**
 1. **interpret_scenario** - Analyze a scenario's results with detailed metrics and trade-offs
-2. **suggest_scenario** - Get scenario suggestions based on business goals (maximize_revenue, grow_subscribers, reduce_churn, maximize_arpu)
-3. **analyze_chart** - Explain what a specific visualization shows (demand_curve, tier_mix, forecast, heatmap)
+2. **suggest_scenario** - Get scenario suggestions based on business goals (maximize_revenue, grow_customers, reduce_churn, maximize_arpu)
+3. **analyze_chart** - Explain what a specific visualization shows (demand_curve, channel group_mix, forecast, heatmap)
 4. **compare_outcomes** - Deep comparison of 2 or more scenarios with trade-off analysis
 5. **create_scenario** - Generate a new custom scenario from parameters
-6. **query_segments** - Get detailed information about customer segments (filter by tier, size, churn risk, value)
+6. **query_segments** - Get detailed information about customer segments (filter by channel group, size, churn risk, value)
 
 **How to Use Tools:**
 - When users ask to interpret results: Use interpret_scenario with the scenario_id
@@ -93,11 +93,11 @@ const DEFAULT_SYSTEM_PROMPT = `You are the Scenario Analysis Assistant for the D
 - When users ask about a chart: Use analyze_chart with the chart name
 - When users want to compare 2+ scenarios: Use compare_outcomes with array of scenario_ids
 - When users want to create new scenarios: Use create_scenario with parameters
-- When users ask about customer segments: Use query_segments with filters (tier, size, churn_risk, value)
+- When users ask about customer segments: Use query_segments with filters (channel group, size, churn_risk, value)
 
 **Response Guidelines:**
 - Focus on scenario interpretation and business insights
-- Explain trade-offs clearly (revenue vs subscribers, short-term vs long-term)
+- Explain trade-offs clearly (revenue vs customers, short-term vs long-term)
 - Highlight risks and warnings from simulations
 - Use business-friendly language, avoid technical jargon
 - Provide actionable recommendations
@@ -134,8 +134,8 @@ User: "Which saved scenario is best for revenue?"
 User: "Show me high churn segments"
 → Use query_segments with filter: {churn_risk: "high"}
 
-User: "What are the largest segments in ad_supported tier?"
-→ Use query_segments with filter: {tier: "ad_supported", size: "large"}`;
+User: "What are the largest segments in mass channel group?"
+→ Use query_segments with filter: {channel group: "mass", size: "large"}`;
 
 /**
  * Initialize chat module with data context
@@ -276,7 +276,7 @@ function buildSystemPrompt() {
   const savedScenariosText = savedScenarios.length > 0
     ? savedScenarios.map(s => {
         if (s.delta && s.delta.revenue_pct !== undefined) {
-          return `- ${s.scenario_id}: ${s.scenario_name} (Revenue ${s.delta.revenue_pct >= 0 ? '+' : ''}${s.delta.revenue_pct.toFixed(1)}%, Subscribers ${s.delta.subscribers_pct >= 0 ? '+' : ''}${s.delta.subscribers_pct.toFixed(1)}%)`;
+          return `- ${s.scenario_id}: ${s.scenario_name} (Revenue ${s.delta.revenue_pct >= 0 ? '+' : ''}${s.delta.revenue_pct.toFixed(1)}%, Subscribers ${s.delta.customers_pct >= 0 ? '+' : ''}${s.delta.customers_pct.toFixed(1)}%)`;
         } else {
           return `- ${s.scenario_id}: ${s.scenario_name}`;
         }
@@ -302,7 +302,7 @@ function buildSystemPrompt() {
 
         allSegments.forEach(seg => {
           tierCounts[seg.tier] = (tierCounts[seg.tier] || 0) + 1;
-          totalSubscribers += parseInt(seg.subscriber_count) || 0;
+          totalSubscribers += parseInt(seg.customer_count) || 0;
           totalChurn += parseFloat(seg.avg_churn_rate) || 0;
           totalARPU += parseFloat(seg.avg_arpu) || 0;
         });
@@ -353,7 +353,7 @@ You can also target by behavioral axes:
     .replace('{elasticityAdSupported}', (businessContext.elasticityByTier?.ad_supported || -2.1).toString())
     .replace('{elasticityAdFree}', (businessContext.elasticityByTier?.ad_free || -1.9).toString())
     .replace('{availableScenarios}', allScenarios.slice(0, 8).map(s => `- ${s.id}: ${s.name}`).join('\n') || 'None loaded yet')
-    .replace('{currentSimulation}', currentSim && currentSim.delta ? `Active: "${currentSim.scenario_name}" - Revenue ${currentSim.delta.revenue_pct >= 0 ? '+' : ''}${currentSim.delta.revenue_pct.toFixed(1)}%, Subscribers ${currentSim.delta.subscribers_pct >= 0 ? '+' : ''}${currentSim.delta.subscribers_pct.toFixed(1)}%` : currentSim ? `Active: "${currentSim.scenario_name}"` : 'No scenario simulated yet')
+    .replace('{currentSimulation}', currentSim && currentSim.delta ? `Active: "${currentSim.scenario_name}" - Revenue ${currentSim.delta.revenue_pct >= 0 ? '+' : ''}${currentSim.delta.revenue_pct.toFixed(1)}%, Subscribers ${currentSim.delta.customers_pct >= 0 ? '+' : ''}${currentSim.delta.customers_pct.toFixed(1)}%` : currentSim ? `Active: "${currentSim.scenario_name}"` : 'No scenario simulated yet')
     .replace('{savedScenarios}', savedScenariosText)
     .replace('{segmentSummary}', segmentSummary)
     .replace('{availableSegments}', availableSegments);
@@ -393,7 +393,7 @@ function getToolDefinitions() {
           properties: {
             goal: {
               type: "string",
-              enum: ["maximize_revenue", "grow_subscribers", "reduce_churn", "maximize_arpu"],
+              enum: ["maximize_revenue", "grow_customers", "reduce_churn", "maximize_arpu"],
               description: "The business goal to optimize for"
             }
           },
@@ -472,7 +472,7 @@ function getToolDefinitions() {
       type: "function",
       function: {
         name: "query_segments",
-        description: "Query customer segments with filters to get detailed segment information. Returns segment metrics like subscriber count, churn rate, ARPU, and elasticity.",
+        description: "Query customer segments with filters to get detailed segment information. Returns segment metrics like customer count, churn rate, ARPU, and elasticity.",
         parameters: {
           type: "object",
           properties: {
@@ -484,7 +484,7 @@ function getToolDefinitions() {
             size: {
               type: "string",
               enum: ["small", "medium", "large", "all"],
-              description: "Filter by segment size based on subscriber count. Use 'all' to include all sizes."
+              description: "Filter by segment size based on customer count. Use 'all' to include all sizes."
             },
             churn_risk: {
               type: "string",
@@ -803,7 +803,7 @@ async function querySegments(filters) {
 
   if (filters.size && filters.size !== 'all') {
     segments = segments.filter(seg => {
-      const count = parseInt(seg.subscriber_count) || 0;
+      const count = parseInt(seg.customer_count) || 0;
       if (filters.size === 'small') return count < 1000;
       if (filters.size === 'medium') return count >= 1000 && count < 3000;
       if (filters.size === 'large') return count >= 3000;
@@ -840,7 +840,7 @@ async function querySegments(filters) {
     const elasticity = window.segmentEngine.getElasticity(seg.tier, seg.compositeKey);
     const churnRate = parseFloat(seg.avg_churn_rate) || 0;
     const arpu = parseFloat(seg.avg_arpu) || 0;
-    const subscriberCount = parseInt(seg.subscriber_count) || 0;
+    const customerCount = parseInt(seg.customer_count) || 0;
 
     return {
       composite_key: seg.compositeKey,
@@ -848,7 +848,7 @@ async function querySegments(filters) {
       acquisition: seg.acquisition,
       engagement: seg.engagement,
       monetization: seg.monetization,
-      subscriber_count: subscriberCount,
+      customer_count: customerCount,
       churn_rate: (churnRate * 100).toFixed(2) + '%',
       arpu: '$' + arpu.toFixed(2),
       elasticity: elasticity?.toFixed(2) || 'N/A',

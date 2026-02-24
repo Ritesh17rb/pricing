@@ -162,14 +162,15 @@ export async function loadWeeklyAggregated() {
   }
 
   try {
-    const response = await fetch('data/weekly_aggregated.csv');
+    const response = await fetch('data/channel_weekly.csv');
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     const csvText = await response.text();
     const data = parseCSV(csvText);
-    dataCache.weeklyAggregated = data;
-    return data;
+    const normalized = normalizeChannelWeekly(data);
+    dataCache.weeklyAggregated = normalized;
+    return normalized;
   } catch (error) {
     console.error('Error loading weekly aggregated data:', error);
     throw error;
@@ -186,14 +187,15 @@ export async function loadPricingHistory() {
   }
 
   try {
-    const response = await fetch('data/pricing_history.csv');
+    const response = await fetch('data/price_calendar.csv');
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     const csvText = await response.text();
     const data = parseCSV(csvText);
-    dataCache.pricingHistory = data;
-    return data;
+    const normalized = normalizePriceCalendar(data);
+    dataCache.pricingHistory = normalized;
+    return normalized;
   } catch (error) {
     console.error('Error loading pricing history:', error);
     throw error;
@@ -210,14 +212,15 @@ export async function loadExternalFactors() {
   }
 
   try {
-    const response = await fetch('data/external_factors.csv');
+    const response = await fetch('data/market_signals.csv');
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     const csvText = await response.text();
     const data = parseCSV(csvText);
-    dataCache.externalFactors = data;
-    return data;
+    const normalized = normalizeMarketSignals(data);
+    dataCache.externalFactors = normalized;
+    return normalized;
   } catch (error) {
     console.error('Error loading external factors:', error);
     throw error;
@@ -235,15 +238,16 @@ export async function loadEventCalendar() {
   }
 
   try {
-    const response = await fetch('data/event_calendar.csv');
+    const response = await fetch('data/retail_events.csv');
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     const csvText = await response.text();
     const data = parseCSV(csvText);
-    dataCache.eventCalendar = data;
-    console.log(`Loaded ${data.length} events from event calendar`);
-    return data;
+    const normalized = normalizeRetailEvents(data);
+    dataCache.eventCalendar = normalized;
+    console.log(`Loaded ${normalized.length} events from event calendar`);
+    return normalized;
   } catch (error) {
     console.error('Error loading event calendar:', error);
     throw error;
@@ -338,6 +342,76 @@ function parseCSV(csvText) {
   });
 
   return data;
+}
+
+function channelGroupToTier(group) {
+  if (group === 'mass') return 'ad_supported';
+  if (group === 'prestige') return 'ad_free';
+  return group;
+}
+
+function normalizeChannelWeekly(rows) {
+  return rows.map(row => ({
+    date: row.week_start,
+    tier: channelGroupToTier(row.channel_group),
+    active_subscribers: row.active_customers,
+    new_subscribers: row.new_customers,
+    churned_subscribers: row.churned_customers,
+    net_adds: row.net_adds,
+    churn_rate: row.churn_rate,
+    price: row.price,
+    revenue: row.revenue,
+    arpu: row.arpu
+  }));
+}
+
+function normalizePriceCalendar(rows) {
+  return rows.map(row => ({
+    date: row.week_start,
+    tier: channelGroupToTier(row.channel_group),
+    base_price: row.list_price,
+    is_promo: row.promo_flag,
+    promo_discount_pct: row.promo_discount_pct,
+    effective_price: row.effective_price,
+    price_changed: row.price_changed,
+    price_change_pct: row.price_change_pct
+  }));
+}
+
+function normalizeMarketSignals(rows) {
+  return rows.map(row => ({
+    date: row.week_start,
+    unemployment_rate: row.unemployment_rate,
+    cpi: row.macro_cpi,
+    consumer_sentiment: row.consumer_sentiment,
+    netflix_price: row.competitor_price_a,
+    hulu_price: row.competitor_price_b,
+    disney_price: row.competitor_price_c,
+    competitor_avg_price: row.competitor_avg_price,
+    netflix_major_release: row.competitor_promo_flag
+  }));
+}
+
+function normalizeRetailEvents(rows) {
+  const eventTypeMap = {
+    'Competitor Price Drop': 'Price Change',
+    'Retail Event': 'Tentpole',
+    'Social Spike': 'Promo',
+    'Markdown Start': 'Promo'
+  };
+  return rows.map(row => ({
+    event_id: row.event_id,
+    date: row.week_start,
+    event_type: eventTypeMap[row.event_type] || row.event_type,
+    tier: channelGroupToTier(row.channel_group),
+    affected_cohort: row.affected_channel,
+    price_before: row.price_before,
+    price_after: row.price_after,
+    promo_id: row.promo_id,
+    promo_discount_pct: row.promo_discount_pct,
+    notes: row.notes,
+    validation_window: row.validation_window
+  }));
 }
 
 /**

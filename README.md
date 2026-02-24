@@ -1,4 +1,4 @@
-# Streaming Service Price Elasticity & Revenue Optimization POC
+# Supergoop Seasonal Promotion & Revenue Optimization POC
 
 **Market:** United States
 **Version:** 3.1
@@ -10,8 +10,8 @@
 
 This POC demonstrates a **Price Elasticity & Revenue Optimization Model** for a streaming service in the US market. The application enables pricing stakeholders to:
 
-- 📊 Visualize price elasticity across subscription tiers and customer segments
-- 🎯 Simulate pricing scenarios and forecast KPI impacts (tier-wide and segment-targeted)
+- 📊 Visualize price elasticity across subscription channel groups and customer segments
+- 🎯 Simulate pricing scenarios and forecast KPI impacts (channel group-wide and segment-targeted)
 - ⚖️ Compare scenarios side-by-side to evaluate trade-offs
 - 🔍 Explore segment-level insights with interactive 3D visualizations
 - 📈 Analyze segment comparisons with sortable tables and scatter plots
@@ -43,18 +43,18 @@ pricing-engine/
 │   └── utils.js                        ✅ Utility functions
 │
 └── data/                               ✅ ALL DATA FILES COMPLETE (12 files)
-    ├── content_releases.csv            ✅ Content release calendar
-    ├── customer_segments.csv           ✅ 375 customer segments
+    ├── season_calendar.csv            ✅ Content release calendar
+    ├── segments.csv           ✅ 375 customer segments
     ├── elasticity-params.json          ✅ Elasticity coefficients
-    ├── external_factors.csv            ✅ Macro + competitor data
-    ├── marketing_spend.csv             ✅ Marketing spend by channel
+    ├── market_signals.csv            ✅ Macro + competitor data
+    ├── social_signals.csv             ✅ Marketing spend by channel
     ├── metadata.json                   ✅ Data dictionary
-    ├── pricing_history.csv             ✅ Pricing history by tier
+    ├── price_calendar.csv             ✅ Pricing history by channel group
     ├── scenarios.json                  ✅ 11 pre-built scenarios
     ├── segment_elasticity.json         ✅ Segment elasticity parameters
     ├── segment_kpis.csv                ✅ Segment-level KPIs
-    ├── subscribers.csv                 ✅ 50,000 subscriber records
-    └── weekly_aggregated.csv           ✅ 471 weekly KPI records
+    ├── customers.csv                 ✅ 50,000 customer records
+    └── channel_weekly.csv           ✅ 471 weekly KPI records
 ```
 
 ---
@@ -65,12 +65,12 @@ pricing-engine/
 
 | File                       | Status | Records | Size   | Purpose                              |
 | -------------------------- | ------ | ------- | ------ | ------------------------------------ |
-| subscribers.csv            | ✅     | 50,000  | 6.4 MB | Individual subscriber lifecycle data |
-| weekly_aggregated.csv      | ✅     | 471     | 136 KB | Weekly KPIs by tier                  |
-| pricing_history.csv        | ✅     | 471     | 24 KB  | Historical pricing & promotions      |
-| external_factors.csv       | ✅     | 157     | 15 KB  | Macro & competitor indicators        |
-| marketing_spend.csv        | ✅     | 157     | 19 KB  | Marketing spend by channel           |
-| content_releases.csv       | ✅     | 157     | 3.2 KB | Content release calendar             |
+| customers.csv            | ✅     | 50,000  | 6.4 MB | Individual customer lifecycle data |
+| channel_weekly.csv      | ✅     | 471     | 136 KB | Weekly KPIs by channel group                  |
+| price_calendar.csv        | ✅     | 471     | 24 KB  | Historical pricing & promotions      |
+| market_signals.csv       | ✅     | 157     | 15 KB  | Macro & competitor indicators        |
+| social_signals.csv        | ✅     | 157     | 19 KB  | Marketing spend by channel           |
+| season_calendar.csv       | ✅     | 157     | 3.2 KB | Content release calendar             |
 | **elasticity-params.json** | ✅     | -       | 12 KB  | **Price elasticity coefficients**    |
 | **scenarios.json**         | ✅     | 11      | 11 KB  | **Pre-built pricing scenarios**      |
 | **metadata.json**          | ✅     | -       | 33 KB  | **Data dictionary**                  |
@@ -143,7 +143,7 @@ const data = await loadAllData();
 console.log("Elasticity Params:", data.elasticityParams);
 console.log("Scenarios:", data.scenarios);
 
-// Get elasticity for Ad-Lite tier
+// Get elasticity for Ad-Lite channel group
 const elasticity = await getElasticity("ad_supported");
 console.log("Ad-Lite elasticity:", elasticity); // -2.1
 ```
@@ -154,16 +154,16 @@ console.log("Ad-Lite elasticity:", elasticity); // -2.1
 
 ### 1. Customer Segmentation & Elasticity (P1 - Complete)
 
-- **375 behavioral segments** across 2 tiers (Ad-Lite, ad-free)
+- **375 behavioral segments** across 2 channel groups (Ad-Lite, ad-free)
 - **3-Axis Framework**: Acquisition, Engagement, Monetization behaviors
 - **Interactive visualizations**: 3D radial charts and heatmaps
 - **Dynamic tooltips**: AI-generated segment summaries on hover
 - **Segment-level elasticity**: Custom price sensitivity per segment
-- **Advanced filtering**: By tier, size, churn risk, value, behavioral axes
+- **Advanced filtering**: By channel group, size, churn risk, value, behavioral axes
 
 ### 2. Segment-Targeted Pricing (P2 - Complete)
 
-- **Target specific segments** with pricing changes (not just entire tiers)
+- **Target specific segments** with pricing changes (not just entire channel groups)
 - **Spillover modeling**: Estimate customer migration between segments (up to 10%)
 - **Multi-level impact analysis**: Direct impact → Spillover → Tier totals
 - **15 predefined segments**: From "Habitual Streamers" to "Deal-Driven Skeptics"
@@ -173,10 +173,10 @@ console.log("Ad-Lite elasticity:", elasticity); // -2.1
 ### 3. Analysis Tools (P3 - Complete ✨ NEW in v3.0)
 
 - **Segment Comparison Table**: Side-by-side metrics with sortable columns
-  - Compare elasticity, subscribers, churn rate, and ARPU
+  - Compare elasticity, customers, churn rate, and ARPU
   - Color-coded risk badges (High/Medium/Low)
   - Chart.js bar chart visualization
-- **Scatter Plot Visualization**: Elasticity vs Subscribers bubble chart
+- **Scatter Plot Visualization**: Elasticity vs Customers bubble chart
   - Bubble size represents ARPU
   - Color represents churn rate
   - Interactive tooltips with detailed metrics
@@ -184,7 +184,7 @@ console.log("Ad-Lite elasticity:", elasticity); // -2.1
 - **Enhanced Filters**: Quick access to key segments
   - 4 quick presets: High Risk, Low Elasticity, High Value, Large Volume
   - Real-time segment search
-  - Filter summary stats (X segments, Y subscribers)
+  - Filter summary stats (X segments, Y customers)
 - **Export Capabilities**: Data and visualization export
   - CSV export with all segment metrics
   - SVG export for high-quality visualizations
@@ -192,7 +192,7 @@ console.log("Ad-Lite elasticity:", elasticity); // -2.1
 
 ### 4. Scenario Simulation
 
-- 5 featured tier-level scenarios (11 total available)
+- 5 featured channel group-level scenarios (11 total available)
 - Segment-targeted scenario builder
 - Real-time KPI forecasting
 - Constraint validation (platform, policy)
@@ -200,7 +200,7 @@ console.log("Ad-Lite elasticity:", elasticity); // -2.1
 
 ### 5. Elasticity Analysis
 
-- Demand curves by tier
+- Demand curves by channel group
 - Elasticity heatmaps by segment
 - Willingness-to-Pay distributions
 - Segment-level insights
@@ -209,7 +209,7 @@ console.log("Ad-Lite elasticity:", elasticity); // -2.1
 ### 5.5 Advanced Visualizations (✨ NEW in v3.1)
 
 #### Step 3: Acquisition Elasticity
-- **Confidence Intervals**: 95% CI error bars on projected subscriber forecasts
+- **Confidence Intervals**: 95% CI error bars on projected customer forecasts
   - Toggle on/off with instant updates
   - Statistical rigor using ±15% standard error
   - Tooltip displays confidence range
@@ -226,7 +226,7 @@ console.log("Ad-Lite elasticity:", elasticity); // -2.1
 - **Sankey Flow Diagram**: Visual storytelling of migration patterns
   - 5 nodes: Current/Projected Ad-Lite, Ad-Free, and Churned
   - 6 flows: Stay (blue), Upgrade (green), Downgrade (red), Churn (gray)
-  - Flow width proportional to subscriber volume
+  - Flow width proportional to customer volume
   - Interactive hover tooltips with exact numbers and percentages
   - Executive-friendly format for strategic presentations
 
@@ -286,7 +286,7 @@ All JavaScript modules include inline documentation:
 
 ### Elasticity Parameters (elasticity-params.json)
 
-Price elasticity by tier (based on industry benchmarks):
+Price elasticity by channel group (based on industry benchmarks):
 
 - **Ad-Lite:** -2.1 (highly elastic)
 - **Ad-free:** -1.7 (moderately elastic)
@@ -332,13 +332,13 @@ Each scenario includes:
 
 ### Priority 1 (P1): Customer Segmentation ✅ COMPLETE
 
-- [x] Create segmentation data (375 segments, 2 tiers)
+- [x] Create segmentation data (375 segments, 2 channel groups)
 - [x] Generate segment KPIs and elasticity parameters
 - [x] Implement segmentation engine (js/segmentation-engine.js)
 - [x] Build 3-axis radial visualization
 - [x] Build elasticity heatmap
 - [x] Add dynamic tooltips with AI-generated summaries
-- [x] Add advanced filtering (tier, size, churn risk, value)
+- [x] Add advanced filtering (channel group, size, churn risk, value)
 - [x] Integrate with main application
 - [x] Complete inline code documentation
 
@@ -349,7 +349,7 @@ Each scenario includes:
 - [x] Design segment targeting UI (15 predefined segments + 5 axes)
 - [x] Implement segment simulation engine
 - [x] Build spillover effect modeling (up to 10% migration)
-- [x] Create multi-level impact display (segment → spillover → tier)
+- [x] Create multi-level impact display (segment → spillover → channel group)
 - [x] Add segment elasticity calculation
 - [x] Integrate with existing scenario engine
 - [x] Testing and validation
@@ -360,7 +360,7 @@ Each scenario includes:
 ### Priority 3 (P3): Analysis Tools ✅ COMPLETE
 
 - [x] Build segment comparison table (sortable, with Chart.js visualization)
-- [x] Create scatter plot visualization (elasticity vs subscriber count)
+- [x] Create scatter plot visualization (elasticity vs customer count)
 - [x] Add enhanced filters (quick presets, real-time search, filter stats)
 - [x] Implement export capabilities (CSV, SVG)
 
@@ -368,7 +368,7 @@ Each scenario includes:
 
 ### Current Capabilities
 - ✅ **Econometric forecasting** - Statistical modeling with elasticity coefficients
-- ✅ **Demand projection** - Formula-based KPI forecasting (subscribers, revenue, churn)
+- ✅ **Demand projection** - Formula-based KPI forecasting (customers, revenue, churn)
 - ✅ **Scenario simulation** - What-if analysis with confidence intervals
 - ✅ **Spillover modeling** - Customer migration between segments
 
@@ -395,7 +395,7 @@ import {
 // Load all data at once
 const data = await loadAllData();
 
-// Get elasticity for specific tier/segment
+// Get elasticity for specific channel group/segment
 const elasticity = await getElasticity("ad_supported", "new_0_3mo");
 // Returns: -2.5
 
@@ -421,10 +421,10 @@ const priceChangePct = 0.1; // 10% increase
 const demandChangePct = elasticity * priceChangePct;
 // Result: -2.1 * 0.10 = -0.21 = -21% demand decrease
 
-// If current subscribers = 100,000
-const currentSubscribers = 100000;
-const forecastedSubscribers = currentSubscribers * (1 + demandChangePct);
-// Result: 100,000 * 0.79 = 79,000 subscribers
+// If current customers = 100,000
+const currentCustomers = 100000;
+const forecastedCustomers = currentCustomers * (1 + demandChangePct);
+// Result: 100,000 * 0.79 = 79,000 customers
 ```
 
 ### Simulating a Scenario
@@ -443,7 +443,7 @@ console.log(`Price change: ${config.price_change_pct}%`);
 
 // Simulate scenario (TO BE IMPLEMENTED)
 const result = await simulateScenario(scenario);
-console.log("Forecasted subscribers:", result.forecast.subscribers);
+console.log("Forecasted customers:", result.forecast.customers);
 console.log("Forecasted revenue:", result.forecast.revenue);
 ```
 
@@ -470,7 +470,7 @@ The POC will be considered successful if it demonstrates:
 
 ⚠️ **IMPORTANT:** This project contains sensitive business data.
 
-- All data is **synthetic** (not real subscriber data)
+- All data is **synthetic** (not real customer data)
 - Document is marked **Confidential & Proprietary**
 - Do not share without written approval
 - Do not use data for training ML models or other purposes
@@ -484,12 +484,12 @@ The POC will be considered successful if it demonstrates:
 - All data files are **synthetic** and generated for POC purposes
 - Elasticity parameters are based on **industry benchmarks** and historical price changes
 - Scenarios are **hypothetical** and for demonstration only
-- No real subscriber PII is used
+- No real customer PII is used
 
 ### Assumptions
 
 - Price elasticity ranges from -1.5 to -3.0 (industry standard for streaming)
-- New subscribers are more price-sensitive than tenured subscribers
+- New customers are more price-sensitive than tenured customers
 - Promotional elasticity is higher than standard elasticity
 - Cross-price elasticity is relatively weak (< 0.5)
 
@@ -527,7 +527,7 @@ The POC will be considered successful if it demonstrates:
 - ✅ **Phase 1 Visualizations:** Implemented 3 high-value visualizations (50% of P1 complete)
 - ✅ **Confidence Intervals** for acquisition forecasts with 95% CI error bars
 - ✅ **Survival Curves** showing retention over 24-week timespan with time-lagged churn
-- ✅ **Sankey Flow Diagram** for tier migration with interactive flow visualization
+- ✅ **Sankey Flow Diagram** for channel group migration with interactive flow visualization
 - ✅ All visualizations update dynamically with slider interactions (< 0.1s)
 - ✅ Theme-aware design supporting light and dark modes
 - ✅ Mobile-responsive with interactive tooltips
@@ -538,7 +538,7 @@ The POC will be considered successful if it demonstrates:
 
 - ✅ **P3 Complete:** Advanced analysis tools with comparison and export features
 - ✅ Segment Comparison Table with sortable columns and Chart.js visualization
-- ✅ Scatter Plot visualization (Elasticity vs Subscribers)
+- ✅ Scatter Plot visualization (Elasticity vs Customers)
 - ✅ Enhanced Filters with 4 quick presets and real-time search
 - ✅ Export capabilities (CSV for data, SVG for visualizations)
 - ✅ Code cleanup: Removed 32 debug console.logs while keeping error handling
@@ -586,7 +586,7 @@ Enhanced elasticity modeling steps with advanced statistical visualizations for 
 #### Sankey Flow Diagram (Step 5 - Migration)
 - ✅ Complete migration flow visualization
 - ✅ Color-coded paths: Stay (blue), Upgrade (green), Downgrade (red), Churn (gray)
-- ✅ Flow width = subscriber volume
+- ✅ Flow width = customer volume
 - ✅ Interactive tooltips with exact percentages
 - ✅ Executive-ready format for strategic presentations
 
@@ -603,7 +603,7 @@ All priority features (P1, P2, P3) are now complete! The application provides a 
 #### 1. Segment Comparison Table
 
 - ✅ Side-by-side elasticity comparison across segments
-- ✅ Sortable by elasticity, subscribers, churn rate, or ARPU
+- ✅ Sortable by elasticity, customers, churn rate, or ARPU
 - ✅ Color-coded risk badges (High/Medium/Low)
 - ✅ Interactive Chart.js bar chart visualization
 
@@ -619,7 +619,7 @@ All priority features (P1, P2, P3) are now complete! The application provides a 
 
 - ✅ 4 Quick Presets: High Risk, Low Elasticity, High Value, Large Volume
 - ✅ Real-time segment search (type to filter)
-- ✅ Dynamic filter summary (X segments, Y subscribers)
+- ✅ Dynamic filter summary (X segments, Y customers)
 - ✅ Smart preset logic based on metrics
 
 #### 4. Export Capabilities
@@ -640,12 +640,12 @@ All three priority phases (P1, P2, P3) are complete with 375 behavioral segments
 ## 📊 Technical Highlights
 
 - **Lines of Code:** ~12,400+ lines across 10 core modules (+380 in v3.1)
-- **Customer Segments:** 375 segments (125 per tier)
+- **Customer Segments:** 375 segments (125 per channel group)
 - **Behavioral Axes:** 3 (Acquisition, Engagement, Monetization)
 - **Visualizations:** 3D radial charts, heatmaps, scatter plots, comparison charts, **confidence intervals, survival curves, Sankey diagrams** ✨
 - **Analysis Tools:** Comparison table, 4 filter presets, real-time search
 - **Export Formats:** CSV (data), SVG (visualizations)
-- **Scenarios:** 11 tier-level + unlimited segment-targeted scenarios
+- **Scenarios:** 11 channel group-level + unlimited segment-targeted scenarios
 - **Spillover Modeling:** Up to 10% customer migration modeling
 - **Data Files:** 12 files totaling ~8 MB (all in git)
 - **Documentation:** README.md + metadata.json + inline code comments

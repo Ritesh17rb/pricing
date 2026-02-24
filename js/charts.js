@@ -239,7 +239,7 @@ export function renderDemandCurve(containerId, data, options = {}) {
           .data([
             `${tier.name} - ${currentState === 'baseline' ? 'Current' : 'Baseline'}`,
             `Price: $${tier.currentPrice.toFixed(2)}`,
-            `Subscribers: ${(tier.currentSubs/1000).toFixed(1)}K`,
+            `Customers: ${(tier.currentSubs/1000).toFixed(1)}K`,
             `Elasticity: ${tier.elasticity.toFixed(2)}`
           ])
           .join('tspan')
@@ -273,7 +273,7 @@ export function renderDemandCurve(containerId, data, options = {}) {
             .data([
               `${tier.name} - Scenario`,
               `Price: $${tier.newPrice.toFixed(2)}`,
-              `Subscribers: ${(tier.newSubs/1000).toFixed(1)}K`,
+              `Customers: ${(tier.newSubs/1000).toFixed(1)}K`,
               `Change: ${((tier.newSubs - tier.currentSubs)/tier.currentSubs * 100).toFixed(1)}%`
             ])
             .join('tspan')
@@ -403,7 +403,7 @@ export function renderDemandCurve(containerId, data, options = {}) {
     .attr('text-anchor', 'middle')
     .attr('font-size', '14px')
     .attr('font-weight', '500')
-    .text('Subscribers');
+    .text('Customers');
 
   // Title
   svg.append('text')
@@ -680,7 +680,7 @@ export function renderTierMixShift(containerId, data, options = {}) {
     .append('title')
     .text(function(d, i) {
       const tierIndex = stackedData.indexOf(d3.select(this.parentNode).datum());
-      return `${tierLabels[tierIndex]}: ${(d[1] - d[0]).toLocaleString()} subscribers`;
+      return `${tierLabels[tierIndex]}: ${(d[1] - d[0]).toLocaleString()} customers`;
     });
 
   // Axes
@@ -696,7 +696,7 @@ export function renderTierMixShift(containerId, data, options = {}) {
     .attr('y', -60)
     .attr('fill', 'currentColor')
     .attr('text-anchor', 'middle')
-    .text('Subscribers');
+    .text('Customers');
 
   // Legend
   const legend = svg.append('g')
@@ -933,7 +933,7 @@ export function renderComparisonBarChart(containerId, data, options = {}) {
     .attr('transform', `translate(${margin.left},${margin.top})`);
 
   // KPIs to compare
-  const kpis = ['Subscribers', 'Revenue', 'ARPU', 'Churn'];
+  const kpis = ['Customers', 'Revenue', 'ARPU', 'Churn'];
   const kpiKeys = ['subscribers_pct', 'revenue_pct', 'arpu_pct', 'churn_pct'];
 
   // Sanitize data - replace NaN/undefined with 0

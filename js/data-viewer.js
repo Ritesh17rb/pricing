@@ -5,83 +5,83 @@
 
 // Dataset configuration - CSV files only
 const DATASETS = {
-  subscribers: {
-    title: 'Subscribers',
-    description: 'Individual subscriber-level data with acquisition, behavior, engagement, and churn information',
-    file: './data/subscribers.csv',
-    recordCount: 50000,
-    dateRange: '2022-01-01 to 2024-12-30',
+  customers: {
+    title: 'Customers',
+    description: 'Customer-level records with channel group and sales channel labels',
+    file: './data/customers.csv',
+    recordCount: 50001,
+    dateRange: '2025-03-02 to 2028-01-20',
     category: 'Core Data',
     icon: 'bi-people'
   },
-  weekly_aggregated: {
-    title: 'Weekly Aggregated',
-    description: 'Pre-aggregated weekly KPIs by tier with external factors for time series modeling',
-    file: './data/weekly_aggregated.csv',
-    recordCount: 471,
-    dateRange: '2022-01-02 to 2024-12-29',
+  channel_weekly: {
+    title: 'Channel Weekly KPIs',
+    description: 'Weekly KPIs by channel group (mass vs prestige)',
+    file: './data/channel_weekly.csv',
+    recordCount: 321,
+    dateRange: '2025-03-02 to 2028-01-20',
     category: 'Core Data',
     icon: 'bi-graph-up'
   },
-  pricing_history: {
-    title: 'Pricing History',
-    description: 'Historical pricing changes, promotional periods, and effective prices by tier',
-    file: './data/pricing_history.csv',
-    recordCount: 471,
-    dateRange: '2022-01-02 to 2024-12-29',
-    category: 'Pricing Data',
-    icon: 'bi-tag'
-  },
-  external_factors: {
-    title: 'External Factors',
-    description: 'Macroeconomic indicators and competitor pricing data',
-    file: './data/external_factors.csv',
-    recordCount: 157,
-    dateRange: '2022-01-02 to 2024-12-29',
-    category: 'External Data',
-    icon: 'bi-globe'
-  },
-  marketing_spend: {
-    title: 'Marketing Spend',
-    description: 'Marketing spend by channel for acquisition analysis',
-    file: './data/marketing_spend.csv',
-    recordCount: 157,
-    dateRange: '2022-01-02 to 2024-12-29',
-    category: 'Marketing Data',
-    icon: 'bi-megaphone'
-  },
-  content_releases: {
-    title: 'Content Releases',
-    description: 'Content release calendar for content-driven demand modeling',
-    file: './data/content_releases.csv',
-    recordCount: 157,
-    dateRange: '2022-01-02 to 2024-12-29',
+  season_calendar: {
+    title: 'Season Calendar',
+    description: 'Season phases and demand index for the promo year',
+    file: './data/season_calendar.csv',
+    recordCount: 161,
+    dateRange: '2025-03-02 to 2028-01-20',
     category: 'Content Data',
     icon: 'bi-play-circle'
   },
-  event_calendar: {
-    title: 'Event Calendar',
-    description: 'Unified event log with price changes, promotions, and tentpole content releases',
-    file: './data/event_calendar.csv',
-    recordCount: 31,
-    dateRange: '2022-01-02 to 2024-06-16',
+  price_calendar: {
+    title: 'Price Calendar',
+    description: 'Promo cadence and effective price by channel group',
+    file: './data/price_calendar.csv',
+    recordCount: 321,
+    dateRange: '2025-03-02 to 2028-01-20',
+    category: 'Pricing Data',
+    icon: 'bi-tag'
+  },
+  market_signals: {
+    title: 'Market Signals',
+    description: 'Competitor and macro signals aligned to season',
+    file: './data/market_signals.csv',
+    recordCount: 161,
+    dateRange: '2025-03-02 to 2028-01-20',
+    category: 'External Data',
+    icon: 'bi-globe'
+  },
+  social_signals: {
+    title: 'Social Signals',
+    description: 'Social listening proxy signals (spend spikes)',
+    file: './data/social_signals.csv',
+    recordCount: 161,
+    dateRange: '2025-03-02 to 2028-01-20',
+    category: 'Marketing Data',
+    icon: 'bi-megaphone'
+  },
+  retail_events: {
+    title: 'Retail Events',
+    description: 'Retail events and competitive price moves by channel',
+    file: './data/retail_events.csv',
+    recordCount: 33,
+    dateRange: '2025-03-02 to 2025-12-31',
     category: 'Event Data',
     icon: 'bi-calendar-event'
   },
-  customer_segments: {
-    title: 'Customer Segments',
-    description: '375 behavioral segments across 3-axis framework (Monetization, Engagement, Acquisition)',
-    file: './data/customer_segments.csv',
-    recordCount: 375,
+  segments: {
+    title: 'Segments',
+    description: 'Behavioral segments mapped to channel group',
+    file: './data/segments.csv',
+    recordCount: 6701,
     dateRange: 'N/A',
     category: 'Segmentation Data',
     icon: 'bi-diagram-3'
   },
   segment_kpis: {
     title: 'Segment KPIs',
-    description: 'Segment-level KPIs including ARPU, churn rate, and engagement metrics',
+    description: 'Segment KPIs (order value, units, CAC)',
     file: './data/segment_kpis.csv',
-    recordCount: 375,
+    recordCount: 251,
     dateRange: 'Current snapshot',
     category: 'Segmentation Data',
     icon: 'bi-graph-up-arrow'
@@ -90,13 +90,13 @@ const DATASETS = {
 
 // Group datasets by category
 const CATEGORIES = {
-  'Core Data': ['subscribers', 'weekly_aggregated'],
-  'Pricing Data': ['pricing_history'],
-  'Event Data': ['event_calendar'],
-  'Segmentation Data': ['customer_segments', 'segment_kpis'],
-  'Marketing Data': ['marketing_spend'],
-  'Content Data': ['content_releases'],
-  'External Data': ['external_factors']
+  'Core Data': ['customers', 'channel_weekly'],
+  'Pricing Data': ['price_calendar'],
+  'Event Data': ['retail_events'],
+  'Segmentation Data': ['segments', 'segment_kpis'],
+  'Marketing Data': ['social_signals'],
+  'Content Data': ['season_calendar'],
+  'External Data': ['market_signals']
 };
 
 // State

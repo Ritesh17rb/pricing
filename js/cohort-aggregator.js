@@ -155,7 +155,15 @@ async function loadSegmentKPIs() {
     headers.forEach((header, i) => {
       obj[header] = values[i];
     });
-    return obj;
+    return {
+      composite_key: obj.segment_key,
+      tier: obj.channel_group === 'mass' ? 'ad_supported' : 'ad_free',
+      subscriber_count: obj.customer_count,
+      avg_churn_rate: obj.avg_churn_rate,
+      avg_arpu: obj.avg_order_value,
+      avg_watch_hours: obj.avg_units,
+      avg_cac: obj.avg_cac
+    };
   });
 }
 

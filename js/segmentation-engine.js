@@ -138,14 +138,29 @@ class SegmentationEngine {
         try {
             const [elasticity, segments, kpis, cohorts] = await Promise.all([
                 d3.json('data/segment_elasticity.json'),
-                d3.csv('data/customer_segments.csv'),
+                d3.csv('data/segments.csv'),
                 d3.csv('data/segment_kpis.csv'),
                 d3.json('data/cohort_coefficients.json')
             ]);
 
             this.segmentElasticity = elasticity;
-            this.customerSegments = segments;
-            this.segmentKPIs = this.#indexKPIsByCompositeKey(kpis);
+            this.customerSegments = segments.map(row => ({
+                subscriber_id: row.customer_id,
+                tier: row.channel_group === 'mass' ? 'ad_supported' : 'ad_free',
+                acquisition_segment: row.acquisition_segment,
+                engagement_segment: row.engagement_segment,
+                monetization_segment: row.monetization_segment,
+                composite_key: row.segment_key
+            }));
+            this.segmentKPIs = this.#indexKPIsByCompositeKey(kpis.map(kpi => ({
+                composite_key: kpi.segment_key,
+                tier: kpi.channel_group === 'mass' ? 'ad_supported' : 'ad_free',
+                subscriber_count: kpi.customer_count,
+                avg_churn_rate: kpi.avg_churn_rate,
+                avg_arpu: kpi.avg_order_value,
+                avg_watch_hours: kpi.avg_units,
+                avg_cac: kpi.avg_cac
+            })));
             this.cohortCoefficients = cohorts;
 
             return true;

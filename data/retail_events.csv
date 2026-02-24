@@ -1,0 +1,33 @@
+event_id,week_start,event_type,channel_group,affected_channel,price_before,price_after,promo_id,promo_discount_pct,notes,validation_window
+EVT_001_04,2025-03-23,Retail Event,prestige,sephora,0,0,PROMO_EVENT,0.1,sephora seasonal promotion week,clean
+EVT_001_12,2025-05-18,Retail Event,prestige,sephora,0,0,PROMO_EVENT,0.1,sephora seasonal promotion week,clean
+EVT_001_18,2025-06-29,Retail Event,prestige,sephora,0,0,PROMO_EVENT,0.1,sephora seasonal promotion week,clean
+EVT_002_05,2025-03-30,Retail Event,prestige,ulta,0,0,PROMO_EVENT,0.1,ulta seasonal promotion week,clean
+EVT_002_13,2025-05-25,Retail Event,prestige,ulta,0,0,PROMO_EVENT,0.1,ulta seasonal promotion week,clean
+EVT_002_19,2025-07-06,Retail Event,prestige,ulta,0,0,PROMO_EVENT,0.1,ulta seasonal promotion week,clean
+EVT_003_06,2025-04-06,Retail Event,mass,target,0,0,PROMO_EVENT,0.1,target seasonal promotion week,clean
+EVT_003_14,2025-06-01,Retail Event,mass,target,0,0,PROMO_EVENT,0.1,target seasonal promotion week,clean
+EVT_003_20,2025-07-13,Retail Event,mass,target,0,0,PROMO_EVENT,0.1,target seasonal promotion week,clean
+EVT_004_07,2025-04-13,Retail Event,mass,amazon,0,0,PROMO_EVENT,0.1,amazon seasonal promotion week,clean
+EVT_004_15,2025-06-08,Retail Event,mass,amazon,0,0,PROMO_EVENT,0.1,amazon seasonal promotion week,clean
+EVT_004_21,2025-07-20,Retail Event,mass,amazon,0,0,PROMO_EVENT,0.1,amazon seasonal promotion week,clean
+EVT_005_03,2025-03-16,Retail Event,prestige,dtc,0,0,PROMO_EVENT,0.1,dtc seasonal promotion week,clean
+EVT_005_11,2025-05-11,Retail Event,prestige,dtc,0,0,PROMO_EVENT,0.1,dtc seasonal promotion week,clean
+EVT_005_17,2025-06-22,Retail Event,prestige,dtc,0,0,PROMO_EVENT,0.1,dtc seasonal promotion week,clean
+EVT_COMP_06,2025-04-06,Competitor Price Drop,all,all,0,0,COMP_DROP,0.0,Competitive set drops price on key SKUs,clean
+EVT_COMP_07,2025-04-13,Competitor Price Drop,all,all,0,0,COMP_DROP,0.0,Competitive set drops price on key SKUs,clean
+EVT_COMP_14,2025-06-01,Competitor Price Drop,all,all,0,0,COMP_DROP,0.0,Competitive set drops price on key SKUs,clean
+EVT_COMP_15,2025-06-08,Competitor Price Drop,all,all,0,0,COMP_DROP,0.0,Competitive set drops price on key SKUs,clean
+EVT_SOC_05,2025-03-30,Social Spike,all,all,0,0,SOCIAL_SPIKE,0.0,Social lift in demand due to influencer activity,confounded
+EVT_SOC_09,2025-04-27,Social Spike,all,all,0,0,SOCIAL_SPIKE,0.0,Social lift in demand due to influencer activity,confounded
+EVT_SOC_16,2025-06-15,Social Spike,all,all,0,0,SOCIAL_SPIKE,0.0,Social lift in demand due to influencer activity,confounded
+EVT_SOC_20,2025-07-13,Social Spike,all,all,0,0,SOCIAL_SPIKE,0.0,Social lift in demand due to influencer activity,confounded
+EVT_SOC_24,2025-08-10,Social Spike,all,all,0,0,SOCIAL_SPIKE,0.0,Social lift in demand due to influencer activity,confounded
+EVT_SOC_28,2025-09-07,Social Spike,all,all,0,0,SOCIAL_SPIKE,0.0,Social lift in demand due to influencer activity,confounded
+EVT_SOC_32,2025-10-05,Social Spike,all,all,0,0,SOCIAL_SPIKE,0.0,Social lift in demand due to influencer activity,confounded
+EVT_SOC_36,2025-11-02,Social Spike,all,all,0,0,SOCIAL_SPIKE,0.0,Social lift in demand due to influencer activity,confounded
+EVT_SOC_40,2025-11-30,Social Spike,all,all,0,0,SOCIAL_SPIKE,0.0,Social lift in demand due to influencer activity,confounded
+EVT_MKD_18,2025-06-29,Markdown Start,all,all,0,0,MARKDOWN,0.2,Late-season markdown to clear inventory,confounded
+EVT_MKD_22,2025-07-27,Markdown Start,all,all,0,0,MARKDOWN,0.2,Late-season markdown to clear inventory,confounded
+EVT_MKD_26,2025-08-24,Markdown Start,all,all,0,0,MARKDOWN,0.2,Late-season markdown to clear inventory,confounded
+EVT_MKD_30,2025-09-21,Markdown Start,all,all,0,0,MARKDOWN,0.2,Late-season markdown to clear inventory,confounded

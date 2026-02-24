@@ -37,7 +37,7 @@ Implemented **3 high-value visualizations** (one per elasticity modeling step) t
 
 **Features**:
 - Toggle switch "Show 95% CI" above chart
-- Error bars on projected subscriber bars (green dataset)
+- Error bars on projected customer bars (green dataset)
 - Tooltip displays: "95% CI: [lower, upper] new subs"
 - Info text explains ±15% standard error methodology
 - Updates instantly as price slider changes
@@ -87,11 +87,11 @@ Implemented **3 high-value visualizations** (one per elasticity modeling step) t
 **Calculation Logic**:
 ```javascript
 // Baseline: consistent churn rate over time
-baselineRetention[week] = 100 - (tierBaseline * weekFactor)
+baselineRetention[week] = 100 - (channel groupBaseline * weekFactor)
 
 // Scenario: time-lagged churn accumulation
 cumulativeChurn += impacts[timePeriod]
-scenarioRetention[week] = 100 - (tierBaseline * weekFactor + cumulativeChurn * weekFactor)
+scenarioRetention[week] = 100 - (channel groupBaseline * weekFactor + cumulativeChurn * weekFactor)
 ```
 
 **Business Value**:
@@ -121,9 +121,9 @@ scenarioRetention[week] = 100 - (tierBaseline * weekFactor + cumulativeChurn * w
 **Features**:
 - 5 nodes: Ad-Lite Current/Projected, Ad-Free Current/Projected, Churned
 - 6 flows: Stay (x2), Upgrade, Downgrade, Churn (x2)
-- Flow width proportional to subscriber volume
+- Flow width proportional to customer volume
 - Color-coded flows:
-  - Blue: Stay in same tier
+  - Blue: Stay in same channel group
   - Green: Upgrade
   - Red: Downgrade
   - Gray: Churn
@@ -136,7 +136,7 @@ scenarioRetention[week] = 100 - (tierBaseline * weekFactor + cumulativeChurn * w
 - Badge "New" indicator
 - Info text explaining flow color coding
 - Added d3-sankey CDN (line 2542)
-- Positioned below tier mix chart
+- Positioned below channel group mix chart
 
 **Node Layout**:
 ```
@@ -272,7 +272,7 @@ All three visualizations scored highest in their categories:
 2. Complete Phase 1 of viz_plan.md (18 hours remaining)
 
 **Short-term** (Weeks 2-3):
-3. Implement Phase 2 visualizations (Pareto frontier, cohort price curves)
+3. Implement Phase 2 visualizations (Pareto fronchannel group, cohort price curves)
 4. Add export functionality for new visualizations
 
 **Medium-term** (Weeks 4-6):
@@ -308,9 +308,9 @@ All three visualizations scored highest in their categories:
 
 ### Executive Summary
 
-Completed **Phase 2 Elasticity Models** with all three core pricing models implemented in Python using Pyodide (browser-side execution). Achieved **75% RFP alignment** (up from 65%) by implementing time-lagged churn modeling, 3-tier migration matrices, and industry-calibrated coefficients. Fixed 11 critical bugs, removed 633 lines of obsolete code, and unified UI/UX across all elasticity tables.
+Completed **Phase 2 Elasticity Models** with all three core pricing models implemented in Python using Pyodide (browser-side execution). Achieved **75% RFP alignment** (up from 65%) by implementing time-lagged churn modeling, 3-channel group migration matrices, and industry-calibrated coefficients. Fixed 11 critical bugs, removed 633 lines of obsolete code, and unified UI/UX across all elasticity tables.
 
-**Impact**: Replaced deterministic JavaScript formulas with statistically-grounded Python models using industry benchmarks. Application now produces realistic predictions for Bundle ($14.99), iOS (+$0.99), and Basic ($2.99) tier scenarios without requiring machine learning training.
+**Impact**: Replaced deterministic JavaScript formulas with statistically-grounded Python models using industry benchmarks. Application now produces realistic predictions for Bundle ($14.99), iOS (+$0.99), and Basic ($2.99) channel group scenarios without requiring machine learning training.
 
 ### Technical Highlights
 
@@ -354,9 +354,9 @@ Completed **Phase 2 Elasticity Models** with all three core pricing models imple
 **Model Type**: Multinomial Logit with softmax probability
 
 **Configurations**:
-- **2-tier**: Ad-Lite ↔ Ad-Free (original scenarios)
-- **3-tier Bundle**: Ad-Lite, Ad-Free, Bundle ($14.99)
-- **3-tier Basic**: Basic ($2.99), Ad-Lite, Ad-Free
+- **2-channel group**: Ad-Lite ↔ Ad-Free (original scenarios)
+- **3-channel group Bundle**: Ad-Lite, Ad-Free, Bundle ($14.99)
+- **3-channel group Basic**: Basic ($2.99), Ad-Lite, Ad-Free
 
 **Automatic Tier Detection**: Routes scenarios to correct model based on price point
 
@@ -375,7 +375,7 @@ Completed **Phase 2 Elasticity Models** with all three core pricing models imple
 }
 ```
 
-**Business Value**: First streaming model supporting 3+ tier scenarios with realistic migration patterns.
+**Business Value**: First streaming model supporting 3+ channel group scenarios with realistic migration patterns.
 
 ---
 
@@ -391,7 +391,7 @@ Completed **Phase 2 Elasticity Models** with all three core pricing models imple
 - Segment-specific elasticity modifiers
 - Promotional impact quantification
 
-**Business Value**: More accurate new subscriber forecasts with uncertainty bounds.
+**Business Value**: More accurate new customer forecasts with uncertainty bounds.
 
 ---
 
@@ -439,7 +439,7 @@ Completed **Phase 2 Elasticity Models** with all three core pricing models imple
 
 ### Bug Fixes
 
-1. **Subscriber chart empty display** - Fixed field mapping `subscribers` → `activeSubscribers`
+1. **Subscriber chart empty display** - Fixed field mapping `customers` → `activeCustomers`
 2. **Scenario titles not updating** - Changed `loadScenarioCards()` → `loadScenariosData()`
 3. **Race condition in Pyodide** - JSON serialization fix
 4. **Acquisition lift wrong sign** - Corrected elasticity × price_change formula
@@ -473,7 +473,7 @@ Completed **Phase 2 Elasticity Models** with all three core pricing models imple
 - `js/cohort-aggregator.js` - **NEW FILE** (168 lines)
 - `js/app.js` - Dynamic tables, race condition fix, styling (~500 lines modified)
 - `js/pyodide-bridge.js` - JSON serialization fix (~50 lines modified)
-- `js/scenario-engine.js` - Tier mapping, new tier support (~100 lines modified)
+- `js/scenario-engine.js` - Tier mapping, new channel group support (~100 lines modified)
 
 **HTML** (1 file):
 - `index.html` - Simplified table structures (-220 lines)
@@ -575,7 +575,7 @@ All models tuned through iterative validation against streaming industry benchma
 
 Completed **Version 2.0** release with comprehensive customer segmentation and segment-targeted pricing capabilities. Introduced 3-axis behavioral framework (375 segments), interactive visualizations, AI-powered chat integration, and realistic data generation. Seven commits deployed advanced analytics features including spillover modeling, segment comparison tools, enhanced export functionality, and critical ARPU calculation fixes.
 
-**Impact**: Application evolved from tier-level pricing analysis to granular segment-targeted scenarios with migration pattern forecasting and accurate baseline metrics.
+**Impact**: Application evolved from channel group-level pricing analysis to granular segment-targeted scenarios with migration pattern forecasting and accurate baseline metrics.
 
 ---
 
@@ -588,9 +588,9 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
 **Changes**:
 
 - **Scenario Engine** (`js/scenario-engine.js` +30/-5)
-  - Fixed baseline ARPU calculation to use correct tier-specific values
-  - Updated bundle tier handling to properly map to ad-free data
-  - Enhanced error handling for missing tier data
+  - Fixed baseline ARPU calculation to use correct channel group-specific values
+  - Updated bundle channel group handling to properly map to ad-free data
+  - Enhanced error handling for missing channel group data
 
 - **Charts Module** (`js/charts.js` +85/-30)
   - Fixed ARPU baseline calculations in time series charts
@@ -600,7 +600,7 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
 - **App Controller** (`js/app.js` +78/-19)
   - Enhanced scenario result processing with proper baseline metrics
   - Fixed ARPU delta calculations across all scenario types
-  - Improved validation for bundle tier scenarios
+  - Improved validation for bundle channel group scenarios
 
 **Business Value**: Ensures accurate ARPU comparisons and revenue forecasts, particularly for bundle product scenarios. Critical fix for financial reporting accuracy.
 
@@ -632,19 +632,19 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
 
   - Removed unused filter preset buttons (previously added in earlier commit)
   - Removed search box (feature determined unnecessary after testing)
-  - Kept essential filter controls (tier, segment axes)
+  - Kept essential filter controls (channel group, segment axes)
 
 - **Baseline Scenario Support** (`js/scenario-engine.js` +198 lines)
 
-  - Implemented "Do Nothing" scenario (tier="all")
-  - Added `simulateBaselineScenario()` returning current state across all tiers
+  - Implemented "Do Nothing" scenario (channel group="all")
+  - Added `simulateBaselineScenario()` returning current state across all channel groups
   - Enables comparison against status quo
 
 - **Bundle Tier Handling**
 
-  - Added support for bundle tier in segment scenarios
-  - Maps bundle to `ad_free` segment data (since bundle includes Discovery+ ad-free)
-  - Adds warning notes when bundle tier is targeted
+  - Added support for bundle channel group in segment scenarios
+  - Maps bundle to `ad_free` segment data (since bundle includes Supergoop ad-free)
+  - Adds warning notes when bundle channel group is targeted
 
 - **Time Series Enhancement**
   - Created `generateTimeSeriesForSegment()` for segment-targeted forecasts
@@ -662,10 +662,10 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
 
 - **Regenerated Core Data Files** (1,089 insertions, 1,457 deletions)
 
-  - `data/elasticity-params.json`: Recalibrated tier and segment elasticities
-  - `data/marketing_spend.csv`: Updated 314 rows with realistic spend patterns
+  - `data/elasticity-params.json`: Recalibrated channel group and segment elasticities
+  - `data/social_signals.csv`: Updated 314 rows with realistic spend patterns
   - `data/segment_kpis.csv`: Refreshed 750 rows with balanced distributions
-  - `data/weekly_aggregated.csv`: Regenerated 944 rows with time-series consistency
+  - `data/channel_weekly.csv`: Regenerated 944 rows with time-series consistency
 
 - **Cleanup**
   - Removed `elasticity-params.json.backup` (no longer needed)
@@ -688,7 +688,7 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
 
 - **New Visualization** (`index.html` +106 lines)
 
-  - Added scatter plot option (elasticity vs subscribers, bubble = ARPU)
+  - Added scatter plot option (elasticity vs customers, bubble = ARPU)
   - Implemented segment comparison section with sortable table
   - Created Chart.js-based elasticity comparison bar chart
 
@@ -705,7 +705,7 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
 
 - **UI Enhancements** (`js/app.js` +438 lines)
   - Expanded segment result display with comparison logic
-  - Added tier-level comparison across multiple scenarios
+  - Added channel group-level comparison across multiple scenarios
   - Improved error handling and warning display
 
 **Business Value**: Enables analysts to quickly identify high-risk segments and export findings for executive reporting.
@@ -723,20 +723,20 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
   - Implemented `simulateSegmentScenario()` with spillover effect modeling
   - Added segment elasticity lookups and baseline calculations
   - Built migration pattern estimation (up to 10% customer movement)
-  - Created tier-level aggregation including direct + spillover impacts
+  - Created channel group-level aggregation including direct + spillover impacts
 
 - **Chat AI Integration** (`js/chat.js` +155 lines)
 
   - **BUG FIX**: Fixed initialization issue - chat now checks if LLM is pre-configured
   - Added `query_segments` tool for AI-assisted segment analysis
   - Enhanced system prompt with 375-segment context and targeting options
-  - Added segment filtering capabilities (tier, size, churn risk, value)
+  - Added segment filtering capabilities (channel group, size, churn risk, value)
 
 - **UI Enhancement** (`index.html` +65 lines)
 
   - Added segment targeting dropdown (15 predefined segments)
   - Created segment axis selector for elasticity calculation
-  - Built multi-level result display (segment → spillover → tier totals)
+  - Built multi-level result display (segment → spillover → channel group totals)
 
 - **Documentation** (`README.md`)
   - Updated to Version 2.0 status
@@ -767,7 +767,7 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
 
 - **Data Files**: Added 3 segment data files (~16K+ rows total)
 
-  - `data/customer_segments.csv` (10,001 rows): 375 behavioral segments
+  - `data/segments.csv` (10,001 rows): 375 behavioral segments
   - `data/segment_elasticity.json` (6,395 parameters)
   - `data/segment_kpis.csv` (376 segments)
 
@@ -776,7 +776,7 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
   - Integrated visualization switching (heatmap/3-axis)
   - Connected segment engine to main application controller
 
-**Business Value**: Enables granular customer behavior analysis across 375 segments instead of 3 monolithic tiers.
+**Business Value**: Enables granular customer behavior analysis across 375 segments instead of 3 monolithic channel groups.
 
 ---
 
@@ -797,7 +797,7 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
 - AI chat assistant with segment querying capabilities
 - Interactive visualizations (3D radial, heatmaps, scatter plots)
 - Advanced filtering and export tools
-- Baseline and bundle tier support
+- Baseline and bundle channel group support
 - Accurate ARPU baseline calculations for all scenario types
 - Comprehensive changelog documentation
 
@@ -815,7 +815,7 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
 
 - **Modular Design**: Separated concerns into segmentation-engine, scenario-engine, segment-charts, and chat modules
 - **Data-Driven**: 375 segments dynamically loaded from CSV/JSON with fallback mechanisms
-- **Progressive Enhancement**: Segment features layer on top of existing tier-level functionality
+- **Progressive Enhancement**: Segment features layer on top of existing channel group-level functionality
 
 ### Key Algorithms
 
@@ -826,7 +826,7 @@ Completed **Version 2.0** release with comprehensive customer segmentation and s
 ### Data Integrity
 
 - Industry-realistic elasticity ranges (-1.5 to -3.0)
-- Balanced segment distributions across tiers
+- Balanced segment distributions across channel groups
 - Consistent time-series aggregation
 
 ---

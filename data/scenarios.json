@@ -1,11 +1,11 @@
 [
   {
     "id": "scenario_001",
-    "name": "Increase Ad-Lite by $1.00",
+    "name": "Mass Channel Defensive Promo (+$1.00 equivalent)",
     "category": "price_increase",
     "model_type": "churn",
-    "description": "Test $1 price increase on Ad-Lite tier (from $5.99 to $6.99)",
-    "impact_summary": "Projected +3.5% revenue, -2.1% subscribers, +0.9% churn",
+    "description": "Test $1 price increase on Ad-Lite channel group (from $5.99 to $6.99)",
+    "impact_summary": "Projected +3.5% revenue, -2.1% units, +0.9% churn",
     "config": {
       "tier": "ad_supported",
       "current_price": 5.99,
@@ -13,7 +13,7 @@
       "price_change_pct": 16.69,
       "promotion": null,
       "target_segment": "all",
-      "effective_date": "2025-03-01",
+      "effective_date": "2025-03-15",
       "grandfathering": false
     },
     "constraints": {
@@ -28,11 +28,11 @@
   },
   {
     "id": "scenario_002",
-    "name": "Increase Ad-free by $1.00",
+    "name": "Prestige Channel Price Lift (+$1.00 equivalent)",
     "category": "price_increase",
     "model_type": "churn",
-    "description": "Test $1 price increase on ad-free tier (from $9.99 to $10.99)",
-    "impact_summary": "Projected +4.2% revenue, -1.7% subscribers, +0.6% churn",
+    "description": "Test $1 price increase on ad-free channel group (from $9.99 to $10.99)",
+    "impact_summary": "Projected +4.2% revenue, -1.7% units, +0.6% churn",
     "config": {
       "tier": "ad_free",
       "current_price": 9.99,
@@ -40,7 +40,7 @@
       "price_change_pct": 10.01,
       "promotion": null,
       "target_segment": "all",
-      "effective_date": "2025-03-01",
+      "effective_date": "2025-03-15",
       "grandfathering": false
     },
     "constraints": {
@@ -55,10 +55,10 @@
   },
   {
     "id": "scenario_003",
-    "name": "Launch 50% Off Promo (3 months)",
+    "name": "Launch 50% Off Promo (3 months) - Mass Channel",
     "category": "promotion",
     "model_type": "acquisition",
-    "description": "Offer 50% discount for 3 months on Ad-Lite tier ($2.99 for 3mo, then $5.99)",
+    "description": "Offer 50% discount for 3 months on Ad-Lite channel group ($2.99 for 3mo, then $5.99)",
     "impact_summary": "Projected +35% new subs during promo, -18% revenue short-term, net positive after 12mo",
     "config": {
       "tier": "ad_supported",
@@ -70,12 +70,12 @@
         "duration_months": 3,
         "discount_pct": 50,
         "promo_code": "SAVE50",
-        "eligibility": "new_subscribers_only",
+        "eligibility": "new_customers_only",
         "start_date": "2025-02-01",
         "end_date": "2025-05-01"
       },
-      "target_segment": "new_subscribers",
-      "effective_date": "2025-02-01",
+      "target_segment": "new_customers",
+      "effective_date": "2025-03-15",
       "grandfathering": false
     },
     "constraints": {
@@ -86,14 +86,14 @@
       "max_price": 5.99
     },
     "priority": "high",
-    "business_rationale": "Aggressive acquisition strategy during Q1 to drive subscriber growth"
+    "business_rationale": "Aggressive acquisition strategy during Q1 to drive customer growth"
   },
   {
     "id": "scenario_004",
-    "name": "Launch 30% Off Promo (6 months)",
+    "name": "Launch 30% Off Promo (6 months) - Prestige Channel",
     "category": "promotion",
     "model_type": "acquisition",
-    "description": "Offer 30% discount for 6 months on ad-free tier ($6.99 for 6mo, then $9.99)",
+    "description": "Offer 30% discount for 6 months on ad-free channel group ($6.99 for 6mo, then $9.99)",
     "impact_summary": "Projected +22% new subs, -12% revenue short-term, net positive after 18mo due to lower churn",
     "config": {
       "tier": "ad_free",
@@ -105,12 +105,12 @@
         "duration_months": 6,
         "discount_pct": 30,
         "promo_code": "WELCOME30",
-        "eligibility": "new_subscribers_only",
+        "eligibility": "new_customers_only",
         "start_date": "2025-02-01",
         "end_date": "2025-08-01"
       },
-      "target_segment": "new_subscribers",
-      "effective_date": "2025-02-01",
+      "target_segment": "new_customers",
+      "effective_date": "2025-03-15",
       "grandfathering": false
     },
     "constraints": {
@@ -125,10 +125,10 @@
   },
   {
     "id": "scenario_005",
-    "name": "Introduce Basic Tier at $2.99",
+    "name": "Introduce Value Pack (Bundle) for Seasonal Push",
     "category": "new_tier",
     "model_type": "migration",
-    "description": "Launch new Basic tier at $2.99/mo with limited content library and Ad-Lite",
+    "description": "Launch new Basic channel group at $2.99/mo with limited content library and Ad-Lite",
     "impact_summary": "Projected +25% total subs, -8% tier mix to Basic, net revenue neutral due to volume",
     "config": {
       "tier": "basic",
@@ -137,7 +137,7 @@
       "price_change_pct": null,
       "promotion": null,
       "target_segment": "price_sensitive",
-      "effective_date": "2025-04-01",
+      "effective_date": "2025-03-15",
       "grandfathering": false,
       "tier_features": {
         "ads": true,
@@ -158,7 +158,7 @@
   },
   {
     "id": "scenario_006",
-    "name": "Remove Free Trial",
+    "name": "Remove Free Trial (Prestige) During Peak",
     "category": "policy_change",
     "model_type": "churn",
     "description": "Remove 7-day free trial, require immediate payment on signup",
@@ -170,7 +170,7 @@
       "price_change_pct": null,
       "promotion": null,
       "target_segment": "all",
-      "effective_date": "2025-03-01",
+      "effective_date": "2025-03-15",
       "grandfathering": false,
       "policy_change": {
         "type": "remove_free_trial",
@@ -186,14 +186,14 @@
       "max_price": null
     },
     "priority": "low",
-    "business_rationale": "Reduce trial abuse and improve subscriber quality, even at cost of volume"
+    "business_rationale": "Reduce trial abuse and improve customer quality, even at cost of volume"
   },
   {
     "id": "scenario_007",
-    "name": "Decrease Ad-Lite to $4.99",
+    "name": "Decrease Price for Volume Capture (Mass)",
     "category": "price_decrease",
     "model_type": "acquisition",
-    "description": "Lower Ad-Lite tier price from $5.99 to $4.99 to compete with basic tiers",
+    "description": "Lower Ad-Lite channel group price from $5.99 to $4.99 to compete with basic channel groups",
     "impact_summary": "Projected +15% new subs, +8% total subs, -8% ARPU, net revenue flat",
     "config": {
       "tier": "ad_supported",
@@ -202,7 +202,7 @@
       "price_change_pct": -16.69,
       "promotion": null,
       "target_segment": "all",
-      "effective_date": "2025-05-01",
+      "effective_date": "2025-03-15",
       "grandfathering": false
     },
     "constraints": {
@@ -217,10 +217,10 @@
   },
   {
     "id": "scenario_008",
-    "name": "Bundle Discovery+ & Max at $14.99",
+    "name": "Bundle with Premium Service for DTC",
     "category": "bundling",
     "model_type": "migration",
-    "description": "Launch bundle: Discovery+ Ad-free ($9.99) + Max Ad-free ($9.99) = $14.99 (save $3.99)",
+    "description": "Launch bundle: Supergoop Ad-free ($9.99) + Max Ad-free ($9.99) = $14.99 (save $3.99)",
     "impact_summary": "Projected +40% cross-sell to Max, +12% overall revenue, +8% retention",
     "config": {
       "tier": "bundle",
@@ -229,7 +229,7 @@
       "price_change_pct": -24.97,
       "promotion": null,
       "target_segment": "existing_ad_free",
-      "effective_date": "2025-06-01",
+      "effective_date": "2025-03-15",
       "grandfathering": false,
       "bundle_components": {
         "discovery_plus": {
@@ -256,7 +256,7 @@
   },
   {
     "id": "scenario_010",
-    "name": "Platform-Specific: iOS +$0.99",
+    "name": "Do Nothing (Baseline)",
     "category": "price_increase",
     "model_type": "migration",
     "description": "Increase iOS prices by $0.99 to offset Apple's 30% commission (ad-free: $9.99\u2192$10.98 iOS only)",
@@ -268,7 +268,7 @@
       "price_change_pct": 9.91,
       "promotion": null,
       "target_segment": "ios_users",
-      "effective_date": "2025-07-01",
+      "effective_date": "2025-03-15",
       "grandfathering": true,
       "platform_specific": {
         "platform": "ios",
@@ -301,7 +301,7 @@
       "price_change_pct": 0,
       "promotion": null,
       "target_segment": "all",
-      "effective_date": null,
+      "effective_date": "2025-03-15",
       "grandfathering": false
     },
     "constraints": {

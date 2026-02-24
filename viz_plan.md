@@ -1,7 +1,7 @@
 # Visualization Enhancement Plan for Price Elasticity POC
 
 **Date:** January 21, 2026 (Updated: January 21, 2026 - Post UI Redesign)
-**Project:** Discovery+ Price Elasticity & Revenue Optimization POC
+**Project:** Supergoop Price Elasticity & Revenue Optimization POC
 **Purpose:** Strategic plan for adding high-value visualizations based on gap analysis
 
 ---
@@ -37,7 +37,7 @@ Implemented one high-value visualization per elasticity modeling step based on r
 ### ✅ Implemented Visualizations
 
 #### **1.1 Confidence Intervals (Step 3 - Acquisition)** ✅ COMPLETE
-- **Implementation**: Chart.js custom plugin with error bars on projected subscriber chart
+- **Implementation**: Chart.js custom plugin with error bars on projected customer chart
 - **Method**: 95% CI using Z-score (1.96) with ±15% standard error
 - **Integration**: Toggle switch "Show 95% CI" with instant updates
 - **Business Value**: Adds statistical rigor and credibility to forecasts
@@ -238,7 +238,7 @@ This plan identifies **12 high-priority visualization enhancements** across 4 ca
 
 **What It Shows:**
 
-- Forecasted subscriber adds (central estimate)
+- Forecasted customer adds (central estimate)
 - 95% confidence interval (shaded band)
 - Upper/lower bounds at different price points
 
@@ -643,7 +643,7 @@ function renderSurvivalCurves(scenarioResult) {
 **Data Requirements:**
 
 - Segment-level data:
-  - Active subscribers
+  - Active customers
   - ARPU
   - Forecasted churn rate (baseline vs. scenario)
 - Calculation: `revenue_at_risk = active_subs × ARPU × (scenario_churn - baseline_churn) × 12 months`
@@ -741,7 +741,7 @@ function renderRevenueAtRisk(revenueAtRiskData) {
   - **Q2 (Top Left):** Low Impact + High Effectiveness → **Quick Wins**
   - **Q3 (Bottom Left):** Low Impact + Low Effectiveness → **Ignore**
   - **Q4 (Bottom Right):** High Impact + Low Effectiveness → **Strategic Effort**
-- Bubble size: Segment size (subscriber count)
+- Bubble size: Segment size (customer count)
 - Bubble color: Churn rate (green = low, red = high)
 
 **Business Value:**
@@ -895,7 +895,7 @@ function renderInterventionMatrix(segments) {
   - Upgrade flows (green)
   - Downgrade flows (red)
   - Churn flows (gray)
-- Flow width: Proportional to subscriber volume
+- Flow width: Proportional to customer volume
 - Hover: Show exact migration numbers and percentages
 
 **Business Value:**
@@ -1052,7 +1052,7 @@ async function renderTierMigrationSankey(scenarioResult) {
 - Green flows: Upgrades
 - Red flows: Downgrades
 - Gray flows: Churn
-- Flow width: Proportional to subscriber volume
+- Flow width: Proportional to customer volume
 - Node labels: Tier name + total subs
 - Tooltip: "X → Y: Z subs (W%)"
 
@@ -1197,11 +1197,11 @@ function renderCohortPriceSensitivityCurves() {
 - Identifies "efficient" scenarios (best tradeoffs)
 - Eliminates dominated scenarios (worse on all dimensions)
 - Guides decision-making: "Pick from the frontier, not below it"
-- Answers: "What's the max revenue I can get for X% subscriber growth?"
+- Answers: "What's the max revenue I can get for X% customer growth?"
 
 **Data Requirements:**
 
-- All scenarios with KPIs: revenue_change_pct, subscriber_change_pct, churn_change_pct
+- All scenarios with KPIs: revenue_change_pct, customer_change_pct, churn_change_pct
 - Pareto frontier calculation: Find scenarios where no other scenario is better on both revenue and subs
 - Dominated scenarios: All scenarios not on the frontier
 
@@ -1214,7 +1214,7 @@ function renderParetoFrontier(allScenarioResults) {
   const scenarios = allScenarioResults.map((s) => ({
     name: s.name,
     rev_growth: s.revenue_change_pct,
-    sub_growth: s.subscriber_change_pct,
+    sub_growth: s.customer_change_pct,
     churn_impact: s.churn_change_pct,
   }));
 
@@ -1325,7 +1325,7 @@ function renderParetoFrontier(allScenarioResults) {
 
 **Business Value:**
 
-- Only relevant if Discovery+ has TVOD component
+- Only relevant if Supergoop has TVOD component
 - Helps optimize dual-revenue model strategy
 
 **Recommendation:** **DEFER** unless TVOD becomes strategic priority
@@ -1355,13 +1355,13 @@ function renderParetoFrontier(allScenarioResults) {
 
 #### **3.3 Competitive Benchmarking Dashboard**
 
-**Relevance:** MEDIUM (uses external_factors.csv data)
+**Relevance:** MEDIUM (uses market_signals.csv data)
 **Location:** New section or overlay on existing dashboards
 **Visualization Type:** Line charts + comparison table
 
 **What It Shows:**
 
-- Discovery+ pricing vs. competitors (Netflix, Hulu, Disney+, etc.)
+- Supergoop pricing vs. competitors (Netflix, Hulu, Disney+, etc.)
 - Market share trends
 - Price positioning analysis
 
@@ -1474,7 +1474,7 @@ function renderParetoFrontier(allScenarioResults) {
 {
   // Existing fields
   revenue_change_pct: 3.5,
-  subscriber_change_pct: -2.1,
+  customer_change_pct: -2.1,
   churn_change_pct: 0.9,
 
   // New fields (Phase 1)
@@ -1487,8 +1487,8 @@ function renderParetoFrontier(allScenarioResults) {
   confidence_intervals: {
     revenue_lower: 42000,
     revenue_upper: 58000,
-    subscribers_lower: 48500,
-    subscribers_upper: 50500
+    customers_lower: 48500,
+    customers_upper: 50500
   },
   segment_breakdown: [
     {

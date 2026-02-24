@@ -4,7 +4,7 @@ Uses Multinomial Logit with industry-calibrated coefficients
 
 Supports:
 - 2-tier: Ad-Lite ↔ Ad-Free
-- 3-tier Bundle: Ad-Lite, Ad-Free, Bundle (Discovery+ + Max)
+- 3-tier Bundle: Ad-Lite, Ad-Free, Bundle (Supergoop + Partner)
 - 3-tier Basic: Basic, Ad-Lite, Ad-Free
 """
 
@@ -15,7 +15,7 @@ import numpy as np
 # ============================================================================
 
 # 3-TIER BUNDLE COEFFICIENTS
-# Bundle = Discovery+ Ad-Free ($8.99) + Max Ad-Free ($9.99) = $14.99 (saves $3.99)
+# Bundle = Supergoop Ad-Free ($8.99) + Max Ad-Free ($9.99) = $14.99 (saves $3.99)
 # Tuned for realistic transition rates: Ad-Free→Bundle 55-70%, Ad-Supp→Bundle 7-12%
 BUNDLE_COEFFICIENTS = {
     # From Ad-Lite → Bundle (big price jump but compelling value)

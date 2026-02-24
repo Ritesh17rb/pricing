@@ -148,9 +148,9 @@ export async function simulateScenario(scenario, options = {}) {
       confidence_interval: elasticityInfo.confidenceInterval,
 
       baseline: {
-        subscribers: baseline.activeSubscribers,
+        customers: baseline.activeSubscribers,
         churn_rate: baseline.churnRate,
-        new_subscribers: baseline.newSubscribers,
+        new_customers: baseline.newSubscribers,
         revenue: baseline.revenue,
         arpu: baseline.arpu,
         cltv: baselineCLTV,
@@ -158,9 +158,9 @@ export async function simulateScenario(scenario, options = {}) {
       },
 
       forecasted: {
-        subscribers: demandForecast.forecastedSubscribers,
+        customers: demandForecast.forecastedSubscribers,
         churn_rate: churnForecast.forecastedChurn,
-        new_subscribers: acquisitionForecast.forecastedAcquisition,
+        new_customers: acquisitionForecast.forecastedAcquisition,
         revenue: revenueImpact.forecastedRevenue,
         arpu: forecastedARPU,
         cltv: forecastedCLTV,
@@ -168,12 +168,12 @@ export async function simulateScenario(scenario, options = {}) {
       },
 
       delta: {
-        subscribers: demandForecast.change,
-        subscribers_pct: demandForecast.percentChange,
+        customers: demandForecast.change,
+        customers_pct: demandForecast.percentChange,
         churn_rate: churnForecast.change,
         churn_rate_pct: churnForecast.changePercent,
-        new_subscribers: acquisitionForecast.change,
-        new_subscribers_pct: acquisitionForecast.changePercent,
+        new_customers: acquisitionForecast.change,
+        new_customers_pct: acquisitionForecast.changePercent,
         revenue: revenueImpact.change,
         revenue_pct: revenueImpact.percentChange,
         arpu: arpuChange,
@@ -222,10 +222,10 @@ async function simulateBaselineScenario(scenario, options = {}) {
       const latestWeek = tierData[tierData.length - 1];
 
       if (latestWeek) {
-        totalSubs += latestWeek.active_subscribers;
+        totalSubs += latestWeek.active_customers;
         totalRevenue += latestWeek.revenue;
-        weightedChurnRate += latestWeek.churn_rate * latestWeek.active_subscribers;
-        weightedNewSubs += latestWeek.new_subscribers;
+        weightedChurnRate += latestWeek.churn_rate * latestWeek.active_customers;
+        weightedNewSubs += latestWeek.new_customers;
       }
     }
 
@@ -240,7 +240,7 @@ async function simulateBaselineScenario(scenario, options = {}) {
     for (let month = 0; month <= 12; month++) {
       timeSeries.push({
         month,
-        subscribers: Math.round(totalSubs),
+        customers: Math.round(totalSubs),
         revenue: Math.round(totalRevenue),
         churn_rate: avgChurnRate
       });
@@ -253,9 +253,9 @@ async function simulateBaselineScenario(scenario, options = {}) {
       confidence_interval: [0, 0],
 
       baseline: {
-        subscribers: totalSubs,
+        customers: totalSubs,
         churn_rate: avgChurnRate,
-        new_subscribers: weightedNewSubs,
+        new_customers: weightedNewSubs,
         revenue: totalRevenue,
         arpu: avgARPU,
         cltv: baselineCLTV,
@@ -263,9 +263,9 @@ async function simulateBaselineScenario(scenario, options = {}) {
       },
 
       forecasted: {
-        subscribers: totalSubs,
+        customers: totalSubs,
         churn_rate: avgChurnRate,
-        new_subscribers: weightedNewSubs,
+        new_customers: weightedNewSubs,
         revenue: totalRevenue,
         arpu: avgARPU,
         cltv: baselineCLTV,
@@ -273,12 +273,12 @@ async function simulateBaselineScenario(scenario, options = {}) {
       },
 
       delta: {
-        subscribers: 0,
-        subscribers_pct: 0,
+        customers: 0,
+        customers_pct: 0,
         churn_rate: 0,
         churn_rate_pct: 0,
-        new_subscribers: 0,
-        new_subscribers_pct: 0,
+        new_customers: 0,
+        new_customers_pct: 0,
         revenue: 0,
         revenue_pct: 0,
         arpu: 0,
@@ -311,7 +311,7 @@ async function getBaselineMetrics(tier, scenario = null) {
   if (tier === 'bundle') {
     console.log('Bundle scenario detected - using ad_free tier as baseline');
 
-    // Use ad_free tier as baseline since bundle includes Discovery+ ad-free
+    // Use ad_free tier as baseline since bundle includes Supergoop ad-free
     const weeklyData = await getWeeklyData('ad_free');
 
     if (!weeklyData || weeklyData.length === 0) {
@@ -320,10 +320,10 @@ async function getBaselineMetrics(tier, scenario = null) {
 
     const latestWeek = weeklyData[weeklyData.length - 1];
 
-    // For bundle scenarios, estimate potential bundle subscribers as a percentage of ad_free
+    // For bundle scenarios, estimate potential bundle customers as a percentage of ad_free
     // Assumption: ~30% of ad_free users might be interested in bundle
     const bundlePotentialPct = 0.30;
-    const estimatedBundleSubs = Math.round((latestWeek.active_subscribers || 0) * bundlePotentialPct);
+    const estimatedBundleSubs = Math.round((latestWeek.active_customers || 0) * bundlePotentialPct);
 
     // Bundle baseline ARPU should be the CURRENT price, not the new price
     const bundleCurrentARPU = scenario?.config?.current_price || 14.99;
@@ -331,7 +331,7 @@ async function getBaselineMetrics(tier, scenario = null) {
     return {
       activeSubscribers: estimatedBundleSubs,
       churnRate: (latestWeek.churn_rate || 0) * 0.7, // Bundles typically have lower churn
-      newSubscribers: Math.round((latestWeek.new_subscribers || 0) * bundlePotentialPct),
+      newSubscribers: Math.round((latestWeek.new_customers || 0) * bundlePotentialPct),
       revenue: estimatedBundleSubs * bundleCurrentARPU,
       arpu: bundleCurrentARPU,
       isBundle: true,
@@ -354,15 +354,15 @@ async function getBaselineMetrics(tier, scenario = null) {
 
   // Calculate ARPU if not available or is zero
   let arpu = latestWeek.arpu || 0;
-  if (arpu === 0 && latestWeek.revenue && latestWeek.active_subscribers > 0) {
-    arpu = latestWeek.revenue / latestWeek.active_subscribers;
-    console.log(`Calculated ARPU from revenue/subscribers: ${arpu.toFixed(2)}`);
+  if (arpu === 0 && latestWeek.revenue && latestWeek.active_customers > 0) {
+    arpu = latestWeek.revenue / latestWeek.active_customers;
+    console.log(`Calculated ARPU from revenue/customers: ${arpu.toFixed(2)}`);
   }
 
   return {
-    activeSubscribers: latestWeek.active_subscribers || 0,
+    activeSubscribers: latestWeek.active_customers || 0,
     churnRate: latestWeek.churn_rate || 0,
-    newSubscribers: latestWeek.new_subscribers || 0,
+    newSubscribers: latestWeek.new_customers || 0,
     revenue: latestWeek.revenue || 0,
     arpu: arpu,
     isBundle: false
@@ -371,14 +371,14 @@ async function getBaselineMetrics(tier, scenario = null) {
 
 /**
  * Calculate revenue impact
- * @param {number} forecastedSubs - Forecasted subscriber count
+ * @param {number} forecastedSubs - Forecasted customer count
  * @param {number} newPrice - New price
- * @param {number} baselineSubs - Baseline subscriber count
+ * @param {number} baselineSubs - Baseline customer count
  * @param {number} currentPrice - Current price
  * @returns {Object} Revenue impact
  */
 function calculateRevenueImpact(forecastedSubs, newPrice, baselineSubs, currentPrice) {
-  // Monthly revenue = subscribers × price
+  // Monthly revenue = customers × price
   const forecastedRevenue = forecastedSubs * newPrice;
   const baselineRevenue = baselineSubs * currentPrice;
   const change = forecastedRevenue - baselineRevenue;
@@ -410,7 +410,7 @@ function generateTimeSeries(demandForecast, churnForecast, acquisitionForecast, 
     if (month === 0) {
       series.push({
         month: 0,
-        subscribers: currentSubs,
+        customers: currentSubs,
         revenue: currentSubs * (newPrice / (1 + (demandForecast.priceChangePct / 100))),
         churn_rate: churnForecast.baselineChurn
       });
@@ -420,7 +420,7 @@ function generateTimeSeries(demandForecast, churnForecast, acquisitionForecast, 
     // Apply changes gradually over time
     const progressFactor = Math.min(month / 3, 1); // Full effect after 3 months
 
-    // Calculate subscriber change
+    // Calculate customer change
     const totalChange = demandForecast.forecastedSubscribers - demandForecast.baseSubscribers;
     currentSubs = demandForecast.baseSubscribers + (totalChange * progressFactor);
 
@@ -433,7 +433,7 @@ function generateTimeSeries(demandForecast, churnForecast, acquisitionForecast, 
 
     series.push({
       month,
-      subscribers: Math.round(currentSubs),
+      customers: Math.round(currentSubs),
       revenue: Math.round(revenue),
       churn_rate: monthChurnRate
     });
@@ -459,7 +459,7 @@ function generateTimeSeriesForSegment(baseline, forecasted, forecastedChurn, bas
     if (month === 0) {
       series.push({
         month: 0,
-        subscribers: Math.round(baseline.subscribers),
+        customers: Math.round(baseline.customers),
         revenue: Math.round(baseline.revenue),
         churn_rate: baselineChurn
       });
@@ -469,9 +469,9 @@ function generateTimeSeriesForSegment(baseline, forecasted, forecastedChurn, bas
     // Apply changes gradually over time
     const progressFactor = Math.min(month / 3, 1); // Full effect after 3 months
 
-    // Calculate subscriber change
-    const totalSubsChange = forecasted.subscribers - baseline.subscribers;
-    const currentSubs = baseline.subscribers + (totalSubsChange * progressFactor);
+    // Calculate customer change
+    const totalSubsChange = forecasted.customers - baseline.customers;
+    const currentSubs = baseline.customers + (totalSubsChange * progressFactor);
 
     // Calculate revenue change
     const totalRevenueChange = forecasted.revenue - baseline.revenue;
@@ -483,7 +483,7 @@ function generateTimeSeriesForSegment(baseline, forecasted, forecastedChurn, bas
 
     series.push({
       month,
-      subscribers: Math.round(currentSubs),
+      customers: Math.round(currentSubs),
       revenue: Math.round(currentRevenue),
       churn_rate: monthChurnRate
     });
@@ -507,7 +507,7 @@ function generateWarnings(scenario, churnForecast, demandForecast) {
     warnings.push(`Churn rate increases by ${churnForecast.changePercent.toFixed(1)}% (exceeds 10% threshold)`);
   }
 
-  // Warn if subscriber loss is significant
+  // Warn if customer loss is significant
   if (demandForecast.percentChange < -5) {
     warnings.push(`Subscriber base decreases by ${Math.abs(demandForecast.percentChange).toFixed(1)}% (exceeds 5% threshold)`);
   }
@@ -582,13 +582,13 @@ export function rankScenarios(results, objective = 'balanced') {
         break;
 
       case 'growth':
-        // Maximize subscriber growth
-        score = result.delta.subscribers_pct;
+        // Maximize customer growth
+        score = result.delta.customers_pct;
         break;
 
       case 'balanced':
-        // Balance revenue and subscriber growth
-        score = (result.delta.revenue_pct * 0.6) + (result.delta.subscribers_pct * 0.4);
+        // Balance revenue and customer growth
+        score = (result.delta.revenue_pct * 0.6) + (result.delta.customers_pct * 0.4);
         // Penalize high churn
         if (result.delta.churn_rate_pct > 10) {
           score -= 10;
@@ -617,18 +617,18 @@ export function exportScenarioResult(result) {
     scenario_name: result.scenario_name,
     elasticity: result.elasticity,
 
-    baseline_subscribers: result.baseline.subscribers,
+    baseline_customers: result.baseline.customers,
     baseline_revenue: result.baseline.revenue,
     baseline_churn_rate: result.baseline.churn_rate,
     baseline_arpu: result.baseline.arpu,
 
-    forecasted_subscribers: result.forecasted.subscribers,
+    forecasted_customers: result.forecasted.customers,
     forecasted_revenue: result.forecasted.revenue,
     forecasted_churn_rate: result.forecasted.churn_rate,
     forecasted_arpu: result.forecasted.arpu,
 
-    delta_subscribers: result.delta.subscribers,
-    delta_subscribers_pct: result.delta.subscribers_pct,
+    delta_customers: result.delta.customers,
+    delta_customers_pct: result.delta.customers_pct,
     delta_revenue: result.delta.revenue,
     delta_revenue_pct: result.delta.revenue_pct,
     delta_churn_rate: result.delta.churn_rate,
@@ -662,7 +662,7 @@ export async function simulateSegmentScenario(scenario, options = {}) {
   const priceChangePct = (newPrice - currentPrice) / currentPrice;
 
   // Handle bundle tier - use ad_free as base tier for segment data
-  // since bundle includes Discovery+ ad-free
+  // since bundle includes Supergoop ad-free
   const segmentTier = tier === 'bundle' ? 'ad_free' : tier;
 
   try {
@@ -675,7 +675,7 @@ export async function simulateSegmentScenario(scenario, options = {}) {
 
     // Calculate direct impact on targeted segment
     const demandChangePct = segmentElasticity * priceChangePct;
-    const forecastedSubscribers = Math.round(segmentBaseline.subscribers * (1 + demandChangePct));
+    const forecastedSubscribers = Math.round(segmentBaseline.customers * (1 + demandChangePct));
     const forecastedRevenue = forecastedSubscribers * newPrice;
 
     // Estimate churn impact
@@ -686,14 +686,14 @@ export async function simulateSegmentScenario(scenario, options = {}) {
     const segmentImpact = {
       baseline: segmentBaseline,
       forecasted: {
-        subscribers: forecastedSubscribers,
+        customers: forecastedSubscribers,
         revenue: forecastedRevenue,
         churn_rate: forecastedChurn,
         arpu: newPrice
       },
       delta: {
-        subscribers: forecastedSubscribers - segmentBaseline.subscribers,
-        subscribers_pct: demandChangePct * 100,
+        customers: forecastedSubscribers - segmentBaseline.customers,
+        customers_pct: demandChangePct * 100,
         revenue: forecastedRevenue - segmentBaseline.revenue,
         revenue_pct: ((forecastedRevenue - segmentBaseline.revenue) / segmentBaseline.revenue) * 100,
         churn_rate: forecastedChurn - segmentBaseline.churn_rate,
@@ -708,7 +708,7 @@ export async function simulateSegmentScenario(scenario, options = {}) {
       targetSegment,
       priceChangePct,
       demandChangePct,
-      segmentBaseline.subscribers
+      segmentBaseline.customers
     );
 
     // Calculate tier-level totals including spillovers (use segmentTier for data lookups)
@@ -722,7 +722,7 @@ export async function simulateSegmentScenario(scenario, options = {}) {
     // Generate warnings
     const warnings = [];
     if (tier === 'bundle') {
-      warnings.push(`Note: Bundle scenario uses ad_free tier segment data as baseline (bundle includes Discovery+ ad-free)`);
+      warnings.push(`Note: Bundle scenario uses ad_free tier segment data as baseline (bundle includes Supergoop ad-free)`);
     }
     if (Math.abs(priceChangePct) > 0.15) {
       warnings.push(`Large price change (${(priceChangePct * 100).toFixed(1)}%) may have unpredictable effects`);
@@ -733,8 +733,8 @@ export async function simulateSegmentScenario(scenario, options = {}) {
     if (forecastedChurn > 0.20) {
       warnings.push(`High churn risk: ${(forecastedChurn * 100).toFixed(1)}%`);
     }
-    if (spilloverEffects.total_migration > segmentBaseline.subscribers * 0.15) {
-      warnings.push(`Significant spillover effects: ~${spilloverEffects.total_migration.toLocaleString()} subscribers may migrate`);
+    if (spilloverEffects.total_migration > segmentBaseline.customers * 0.15) {
+      warnings.push(`Significant spillover effects: ~${spilloverEffects.total_migration.toLocaleString()} customers may migrate`);
     }
 
     // Generate time series forecast for tier-level totals (12 months)
@@ -883,16 +883,16 @@ async function getSegmentBaseline(tier, segmentId, axis) {
 
   // Aggregate across matching segments
   const totalSubscribers = matchingSegments.reduce((sum, s) =>
-    sum + parseInt(s.subscriber_count || 0), 0);
+    sum + parseInt(s.customer_count || 0), 0);
 
   const weightedChurnRate = matchingSegments.reduce((sum, s) => {
-    const subs = parseInt(s.subscriber_count || 0);
+    const subs = parseInt(s.customer_count || 0);
     const churn = parseFloat(s.avg_churn_rate || 0);
     return sum + (churn * subs);
   }, 0) / totalSubscribers;
 
   const weightedArpu = matchingSegments.reduce((sum, s) => {
-    const subs = parseInt(s.subscriber_count || 0);
+    const subs = parseInt(s.customer_count || 0);
     const arpu = parseFloat(s.avg_arpu || 0);
     return sum + (arpu * subs);
   }, 0) / totalSubscribers;
@@ -900,7 +900,7 @@ async function getSegmentBaseline(tier, segmentId, axis) {
   const revenue = totalSubscribers * weightedArpu;
 
   return {
-    subscribers: totalSubscribers,
+    customers: totalSubscribers,
     churn_rate: weightedChurnRate,
     arpu: weightedArpu,
     revenue,
@@ -914,7 +914,7 @@ async function getSegmentBaseline(tier, segmentId, axis) {
  * @param {string} targetSegment - Target segment ID
  * @param {number} priceChangePct - Price change percentage
  * @param {number} demandChangePct - Demand change percentage for target
- * @param {number} targetSubscribers - Target segment subscribers
+ * @param {number} targetSubscribers - Target segment customers
  * @returns {Promise<Object>} Spillover effects
  */
 async function estimateSpilloverEffects(tier, targetSegment, priceChangePct, demandChangePct, targetSubscribers) {
@@ -938,10 +938,10 @@ async function estimateSpilloverEffects(tier, targetSegment, priceChangePct, dem
   );
 
   const totalOtherSubs = otherSegments.reduce((sum, s) =>
-    sum + parseInt(s.subscriber_count || 0), 0);
+    sum + parseInt(s.customer_count || 0), 0);
 
   for (const seg of otherSegments) {
-    const segSubs = parseInt(seg.subscriber_count || 0);
+    const segSubs = parseInt(seg.customer_count || 0);
     const weight = segSubs / totalOtherSubs;
 
     // Migration direction: price increase -> outflow, price decrease -> inflow
@@ -951,18 +951,18 @@ async function estimateSpilloverEffects(tier, targetSegment, priceChangePct, dem
     if (deltaSubscribers !== 0) {
       spillovers.push({
         compositeKey: seg.compositeKey,
-        baseline_subscribers: segSubs,
-        delta_subscribers: deltaSubscribers,
+        baseline_customers: segSubs,
+        delta_customers: deltaSubscribers,
         delta_pct: (deltaSubscribers / segSubs) * 100
       });
     }
   }
 
   // Sort by absolute impact
-  spillovers.sort((a, b) => Math.abs(b.delta_subscribers) - Math.abs(a.delta_subscribers));
+  spillovers.sort((a, b) => Math.abs(b.delta_customers) - Math.abs(a.delta_customers));
 
   // Calculate net tier change from spillover
-  const netTierChange = spillovers.reduce((sum, s) => sum + s.delta_subscribers, 0);
+  const netTierChange = spillovers.reduce((sum, s) => sum + s.delta_customers, 0);
 
   return {
     details: spillovers.slice(0, 10), // Top 10 affected segments
@@ -986,27 +986,27 @@ async function calculateTierTotals(tier, impactData) {
 
   // Calculate baseline tier totals
   const baselineSubscribers = allSegments.reduce((sum, s) =>
-    sum + parseInt(s.subscriber_count || 0), 0);
+    sum + parseInt(s.customer_count || 0), 0);
 
   const baselineRevenue = allSegments.reduce((sum, s) => {
-    const subs = parseInt(s.subscriber_count || 0);
+    const subs = parseInt(s.customer_count || 0);
     const arpu = parseFloat(s.avg_arpu || 0);
     return sum + (subs * arpu);
   }, 0);
 
   // Calculate forecasted tier totals
-  const targetSegmentDelta = impactData.segmentForecasted.subscribers - impactData.segmentBaseline.subscribers;
+  const targetSegmentDelta = impactData.segmentForecasted.customers - impactData.segmentBaseline.customers;
   const spilloverDelta = impactData.spilloverEffects.reduce((sum, s) =>
-    sum + (s.delta_subscribers || 0), 0);
+    sum + (s.delta_customers || 0), 0);
 
   const forecastedSubscribers = baselineSubscribers + targetSegmentDelta + spilloverDelta;
 
   // Revenue calculation (simplified)
   const targetRevenueChange = impactData.segmentForecasted.revenue - impactData.segmentBaseline.revenue;
   const spilloverRevenueChange = impactData.spilloverEffects.reduce((sum, s) => {
-    // Assume migrated subscribers keep similar ARPU
+    // Assume migrated customers keep similar ARPU
     const avgArpu = baselineRevenue / baselineSubscribers;
-    return sum + (s.delta_subscribers * avgArpu);
+    return sum + (s.delta_customers * avgArpu);
   }, 0);
 
   const forecastedRevenue = baselineRevenue + targetRevenueChange + spilloverRevenueChange;
@@ -1014,18 +1014,18 @@ async function calculateTierTotals(tier, impactData) {
 
   return {
     baseline: {
-      subscribers: baselineSubscribers,
+      customers: baselineSubscribers,
       revenue: baselineRevenue,
       arpu: baselineRevenue / baselineSubscribers
     },
     forecasted: {
-      subscribers: forecastedSubscribers,
+      customers: forecastedSubscribers,
       revenue: forecastedRevenue,
       arpu: forecastedArpu
     },
     delta: {
-      subscribers: forecastedSubscribers - baselineSubscribers,
-      subscribers_pct: ((forecastedSubscribers - baselineSubscribers) / baselineSubscribers) * 100,
+      customers: forecastedSubscribers - baselineSubscribers,
+      customers_pct: ((forecastedSubscribers - baselineSubscribers) / baselineSubscribers) * 100,
       revenue: forecastedRevenue - baselineRevenue,
       revenue_pct: ((forecastedRevenue - baselineRevenue) / baselineRevenue) * 100
     }
@@ -1104,8 +1104,8 @@ export async function simulateScenarioWithPyodide(scenario, options = {}) {
 
     // Calculate deltas
     const delta = {
-      subscribers: forecasted.activeSubscribers - baseline.activeSubscribers,
-      subscribers_pct: ((forecasted.activeSubscribers - baseline.activeSubscribers) / baseline.activeSubscribers) * 100,
+      customers: forecasted.activeSubscribers - baseline.activeSubscribers,
+      customers_pct: ((forecasted.activeSubscribers - baseline.activeSubscribers) / baseline.activeSubscribers) * 100,
       revenue: forecasted.revenue - baseline.revenue,
       revenue_pct: ((forecasted.revenue - baseline.revenue) / baseline.revenue) * 100,
       arpu: forecasted.arpu - baseline.arpu,

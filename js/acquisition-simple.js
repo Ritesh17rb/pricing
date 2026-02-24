@@ -8,7 +8,7 @@ import { loadElasticityParams, loadWeeklyAggregated } from './data-loader.js';
 // Chart instance
 let acquisitionChartSimple = null;
 
-// Elasticity parameters (loaded from elasticity-params.json and weekly_aggregated.csv)
+// Elasticity parameters (loaded from elasticity-params.json and channel_weekly.csv)
 let acquisitionParams = null;
 
 // Cohort data for dynamic elasticity

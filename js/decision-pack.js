@@ -143,7 +143,7 @@ function addExecutiveSummary(doc, top3, objective, timestamp) {
     ``,
     `Key Metrics:`,
     `• Revenue Impact: ${winner.delta.revenue >= 0 ? '+' : ''}${formatPercent(winner.delta.revenue_pct, 1)}`,
-    `• Subscriber Impact: ${winner.delta.subscribers >= 0 ? '+' : ''}${formatPercent(winner.delta.subscribers_pct, 1)}`,
+    `• Subscriber Impact: ${winner.delta.customers >= 0 ? '+' : ''}${formatPercent(winner.delta.customers_pct, 1)}`,
     `• Churn Impact: ${winner.delta.churn_rate >= 0 ? '+' : ''}${formatPercent(winner.delta.churn_rate, 2)}pp`,
     `• Risk Level: ${winner.risk_level}`,
     `• Decision Score: ${winner.decision_score.toFixed(1)}`,
@@ -161,7 +161,7 @@ function addExecutiveSummary(doc, top3, objective, timestamp) {
   // Footer
   doc.setFontSize(8);
   doc.setTextColor(150, 150, 150);
-  doc.text('Discovery+ Price Elasticity POC | Confidential', 20, 285);
+  doc.text('Supergoop Seasonal Promotion POC | Confidential', 20, 285);
   doc.text('Page 1 of 5', 180, 285);
 }
 
@@ -187,7 +187,7 @@ function addTop3Recommendations(doc, top3) {
 
     const metrics = [
       `Revenue: ${scenario.delta.revenue >= 0 ? '+' : ''}${formatPercent(scenario.delta.revenue_pct, 1)} | ` +
-      `Subscribers: ${scenario.delta.subscribers >= 0 ? '+' : ''}${formatPercent(scenario.delta.subscribers_pct, 1)} | ` +
+      `Subscribers: ${scenario.delta.customers >= 0 ? '+' : ''}${formatPercent(scenario.delta.customers_pct, 1)} | ` +
       `Churn: ${scenario.delta.churn_rate >= 0 ? '+' : ''}${formatPercent(scenario.delta.churn_rate, 2)}pp`,
       `Risk: ${scenario.risk_level} | Score: ${scenario.decision_score.toFixed(1)}`
     ];
@@ -214,7 +214,7 @@ function addTop3Recommendations(doc, top3) {
   // Footer
   doc.setFontSize(8);
   doc.setTextColor(150, 150, 150);
-  doc.text('Discovery+ Price Elasticity POC | Confidential', 20, 285);
+  doc.text('Supergoop Seasonal Promotion POC | Confidential', 20, 285);
   doc.text('Page 2 of 5', 180, 285);
 }
 
@@ -234,9 +234,9 @@ function addKPIComparison(doc, top3) {
       top3[2] ? `${formatPercent(top3[2].delta.revenue_pct, 1)}` : 'N/A'
     ],
     ['Subscriber Impact',
-      `${formatPercent(top3[0].delta.subscribers_pct, 1)}`,
-      top3[1] ? `${formatPercent(top3[1].delta.subscribers_pct, 1)}` : 'N/A',
-      top3[2] ? `${formatPercent(top3[2].delta.subscribers_pct, 1)}` : 'N/A'
+      `${formatPercent(top3[0].delta.customers_pct, 1)}`,
+      top3[1] ? `${formatPercent(top3[1].delta.customers_pct, 1)}` : 'N/A',
+      top3[2] ? `${formatPercent(top3[2].delta.customers_pct, 1)}` : 'N/A'
     ],
     ['Churn Impact',
       `${formatPercent(top3[0].delta.churn_rate, 2)}pp`,
@@ -289,7 +289,7 @@ function addKPIComparison(doc, top3) {
   // Footer
   doc.setFontSize(8);
   doc.setTextColor(150, 150, 150);
-  doc.text('Discovery+ Price Elasticity POC | Confidential', 20, 285);
+  doc.text('Supergoop Seasonal Promotion POC | Confidential', 20, 285);
   doc.text('Page 3 of 5', 180, 285);
 }
 
@@ -332,7 +332,7 @@ function addImplementationGuidance(doc, winner) {
   const risks = [
     'Churn spike monitoring: Track cohort churn weekly (0-4, 4-8, 8-12 weeks)',
     'Fallback plan: Prepare win-back campaign for churned users',
-    'Communication: Clear value messaging to existing subscribers',
+    'Communication: Clear value messaging to existing customers',
     'Grandfathering: Consider protecting loyal users (12+ month tenure)'
   ];
 
@@ -344,7 +344,7 @@ function addImplementationGuidance(doc, winner) {
   // Footer
   doc.setFontSize(8);
   doc.setTextColor(150, 150, 150);
-  doc.text('Discovery+ Price Elasticity POC | Confidential', 20, 285);
+  doc.text('Supergoop Seasonal Promotion POC | Confidential', 20, 285);
   doc.text('Page 4 of 5', 180, 285);
 }
 
@@ -369,7 +369,7 @@ function addAuditTrail(doc, constraints, timestamp) {
     ['Constraints Applied', Object.keys(constraints).length > 0 ?
       `Churn Cap: ${(constraints.churn_cap * 100).toFixed(1)}%` :
       'None'],
-    ['Data Source', 'Discovery+ subscriber panel (50K records)'],
+    ['Data Source', 'Supergoop customer panel (50K records)'],
     ['Forecast Horizon', '12 months'],
     ['Confidence Level', '90%']
   ];
@@ -401,7 +401,7 @@ function addAuditTrail(doc, constraints, timestamp) {
   // Footer
   doc.setFontSize(8);
   doc.setTextColor(150, 150, 150);
-  doc.text('Discovery+ Price Elasticity POC | Confidential', 20, 285);
+  doc.text('Supergoop Seasonal Promotion POC | Confidential', 20, 285);
   doc.text('Page 5 of 5', 180, 285);
 }
 
@@ -422,7 +422,7 @@ function createSummarySheet(top3) {
       i + 1,
       s.scenario_name || s.id,
       formatPercent(s.delta.revenue_pct, 1),
-      formatPercent(s.delta.subscribers_pct, 1),
+      formatPercent(s.delta.customers_pct, 1),
       formatPercent(s.delta.churn_rate, 2) + 'pp',
       s.risk_level,
       s.decision_score.toFixed(1)
@@ -446,7 +446,7 @@ function createScenariosSheet(scenarios) {
       s.scenario_config?.tier || '',
       s.scenario_config?.new_price || '',
       formatPercent(s.delta?.revenue_pct || 0, 1),
-      formatPercent(s.delta?.subscribers_pct || 0, 1),
+      formatPercent(s.delta?.customers_pct || 0, 1),
       formatPercent((s.delta?.churn_rate || 0) * 100, 2),
       formatPercent(s.delta?.arpu_pct || 0, 1)
     ]);
@@ -467,8 +467,8 @@ function createKPISheet(scenarios) {
       s.scenario_name || s.id,
       formatCurrency(s.baseline?.revenue || 0),
       formatCurrency(s.forecasted?.revenue || 0),
-      formatNumber(s.baseline?.subscribers || s.baseline?.activeSubscribers || 0),
-      formatNumber(s.forecasted?.subscribers || s.forecasted?.activeSubscribers || 0),
+      formatNumber(s.baseline?.customers || s.baseline?.activeSubscribers || 0),
+      formatNumber(s.forecasted?.customers || s.forecasted?.activeSubscribers || 0),
       formatPercent((s.baseline?.churn_rate || 0) * 100, 2),
       formatPercent((s.forecasted?.churn_rate || s.forecasted?.churnRate || 0) * 100, 2)
     ]);
@@ -486,7 +486,7 @@ function createMetadataSheet() {
     ['Data Cut', '2024-12-31'],
     ['Model Version', 'v3.0'],
     ['Segments', '375'],
-    ['Data Source', 'Discovery+ synthetic panel'],
+    ['Data Source', 'Supergoop synthetic panel'],
     ['Forecast Horizon', '12 months']
   ];
 }

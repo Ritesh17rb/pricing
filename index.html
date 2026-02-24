@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Discovery+ Price Elasticity Studio</title>
+  <title>Supergoop Seasonal Promotion Studio</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTUiIGZpbGw9IiMyNTYzZWIiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJtMTYgNyAyIDcgNyAyLTcgMi0yIDctMi03LTctMiA3LTJaIi8+PC9zdmc+">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
@@ -21,7 +21,7 @@
   <nav class="step-nav">
     <div class="container">
       <div class="d-flex justify-content-between align-items-center">
-        <div class="brand" onclick="handleBrandClick()" style="cursor: pointer;">discovery<span>+</span> Price Elasticity Studio</div>
+        <div class="brand" onclick="handleBrandClick()" style="cursor: pointer;">Supergoop Seasonal Promotion Studio</div>
         <div class="d-flex align-items-center gap-3">
           <div class="steps-stack">
             <div class="step-indicator">
@@ -101,7 +101,7 @@
         <div class="hero">
           <div>
             <h1>Price Elasticity Modeling</h1>
-            <p>Understand how price changes impact subscriber behavior, revenue, and growth. Make data-driven pricing decisions with confidence.</p>
+            <p>Understand how price changes impact customer behavior, revenue, and growth. Make data-driven pricing decisions with confidence.</p>
             <button class="btn btn-primary-custom btn-lg" onclick="goToStep(1)">
               Start Exploration <i class="bi bi-arrow-right ms-2"></i>
             </button>
@@ -122,7 +122,7 @@
             <i class="bi bi-info-circle"></i>
           </button>
         </h2>
-        <p class="section-subtitle">Before exploring price elasticity, let's understand our current pricing tiers and key performance metrics.</p>
+        <p class="section-subtitle">Before exploring price elasticity, let's understand our current channel groups and key performance metrics.</p>
       </div>
       <div class="section-header-citation">
         <div class="section-citation-card">
@@ -170,12 +170,12 @@
 
     <!-- KPI Summary Cards -->
     <div id="kpi-section" style="display: none;">
-      <!-- Pricing Tiers -->
-      <h5 class="mb-3">Current Pricing Tiers</h5>
+      <!-- Channel Groups -->
+      <h5 class="mb-3">Current Channel Groups</h5>
       <div class="row g-4 mb-5">
         <div class="col-md-6">
           <div class="glass-card tier-card ad-lite">
-            <div class="tier-name">Ad-Lite</div>
+            <div class="tier-name">Mass Channel</div>
             <div class="tier-price">$5.99<span>/month</span></div>
             <div class="mt-2">
               Limited ads • HD streaming
@@ -184,7 +184,7 @@
         </div>
         <div class="col-md-6">
           <div class="glass-card tier-card ad-free">
-            <div class="tier-name">Ad-Free</div>
+            <div class="tier-name">Prestige Channel</div>
             <div class="tier-price">$9.99<span>/month</span></div>
             <div class="mt-2">
               No ads • 4K streaming • Downloads
@@ -199,9 +199,9 @@
         <div class="col-md-3">
           <div class="card kpi-card h-100">
             <div class="card-body">
-              <div class="text-muted mb-2 small text-uppercase">Total Subscribers</div>
-              <div class="fs-2 fw-bold" id="kpi-subscribers">--</div>
-              <div class="small text-success" id="kpi-subscribers-change">
+              <div class="text-muted mb-2 small text-uppercase">Total Customers</div>
+              <div class="fs-2 fw-bold" id="kpi-customers">--</div>
+              <div class="small text-success" id="kpi-customers-change">
                 <i class="bi bi-arrow-up"></i> --
               </div>
             </div>
@@ -244,7 +244,7 @@
       <div class="insight-box mt-4">
         <div class="icon">💡</div>
         <h5>The Question</h5>
-        <p class="mb-0">What happens if we increase prices by $1? Or offer a 30% discount? Price elasticity modeling helps us predict the impact on subscribers, revenue, and churn before making changes.</p>
+        <p class="mb-0">What happens if we increase prices by $1? Or offer a 30% discount? Price elasticity modeling helps us predict the impact on customers, revenue, and churn before making changes.</p>
       </div>
 
     </div>
@@ -260,7 +260,7 @@
       <div class="section-header-main">
         <div class="section-number">Step 2</div>
         <h2 class="section-title">Data Explorer</h2>
-        <p class="section-subtitle">Explore the raw datasets that power our price elasticity models. Browse through subscriber data, segments, and more.</p>
+        <p class="section-subtitle">Explore the raw datasets that power our price elasticity models. Browse through customer data, segments, and more.</p>
       </div>
       <div class="section-header-citation">
         <div class="section-citation-card">
@@ -292,7 +292,7 @@
             <i class="bi bi-info-circle"></i>
           </button>
         </h2>
-        <p class="section-subtitle">Model how price changes affect new subscriber acquisition. Simulate scenarios and analyze impacts on sign-up rates.</p>
+        <p class="section-subtitle">Model how price changes affect new customer acquisition. Simulate scenarios and analyze impacts on sign-up rates.</p>
       </div>
       <div class="section-header-citation">
         <div class="section-citation-card">
@@ -324,7 +324,7 @@
             <i class="bi bi-info-circle"></i>
           </button>
         </h2>
-        <p class="section-subtitle">Understand how price increases drive subscriber churn. Model time-lagged effects and retention patterns.</p>
+        <p class="section-subtitle">Understand how price increases drive customer churn. Model time-lagged effects and retention patterns.</p>
       </div>
       <div class="section-header-citation">
         <div class="section-citation-card">
@@ -344,24 +344,24 @@
 
   </section>
 
-  <!-- Section 5: Tier Migration -->
+  <!-- Section 5: Channel Mix Migration -->
   <section class="section" id="section-5">
   <div class="container">
     <div class="section-header section-header-split">
       <div class="section-header-main">
         <div class="section-number">Step 8</div>
         <h2 class="section-title">
-          Tier Migration
+          Channel Mix Migration
           <button class="btn btn-sm btn-outline-info ms-2" data-bs-toggle="modal" data-bs-target="#methodology-modal-step5" title="View Methodology">
             <i class="bi bi-info-circle"></i>
           </button>
         </h2>
-        <p class="section-subtitle">Model subscriber movement between pricing tiers. Analyze upgrade and downgrade patterns based on price gaps.</p>
+        <p class="section-subtitle">Model customer movement between channel groups. Analyze upgrade and downgrade patterns based on price gaps.</p>
       </div>
       <div class="section-header-citation">
         <div class="section-citation-card">
           <div class="section-citation-label">RFP Citation</div>
-          <div class="section-citation-text">Slide 17: Tier migration is modelled as a tier-gap response, so upgrades, downgrades, and mix-shift are forecast at implementable price differences.</div>
+          <div class="section-citation-text">Slide 17: Channel mix migration is modeled as a channel-gap response, so upgrades, downgrades, and mix-shift are forecast at implementable price differences.</div>
         </div>
       </div>
     </div>
@@ -425,7 +425,7 @@
       <div class="section-header-citation">
         <div class="section-citation-card">
           <div class="section-citation-label">RFP Citation</div>
-          <div class="section-citation-text">Slide 14: We model elasticity as a linked system because price and promotions affect acquisition, churn, and tier-mix in fundamentally different ways.</div>
+          <div class="section-citation-text">Slide 14: We model elasticity as a linked system because price and promotions affect acquisition, churn, and channel-mix in fundamentally different ways.</div>
         </div>
       </div>
     </div>
@@ -447,7 +447,7 @@
       <div class="section-header-main">
         <div class="section-number">Step 3</div>
         <h2 class="section-title">Event Calendar</h2>
-        <p class="section-subtitle">Track important events and their impact on business metrics. Understand how external factors influence subscriber behavior.</p>
+        <p class="section-subtitle">Track important events and their impact on business metrics. Understand how external factors influence customer behavior.</p>
       </div>
       <div class="section-header-citation">
         <div class="section-citation-card">
@@ -618,7 +618,7 @@
           Scenario Engine - 3 Elasticity Models
         </h2>
         <p class="small mb-0 opacity-75">
-          Simulate pricing scenarios across acquisition, churn, and tier migration models
+          Simulate pricing scenarios across acquisition, churn, and channel mix migration models
         </p>
       </div>
       <div class="card-body">
@@ -649,7 +649,7 @@
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="migration-tab" data-bs-toggle="tab" data-bs-target="#migration-pane" type="button" role="tab">
               <i class="bi bi-arrows-angle-expand me-2"></i>
-              <strong>3. Tier Migration</strong>
+              <strong>3. Channel Mix Migration</strong>
               <small class="d-block text-muted" style="font-size: 0.75rem;">Mix-Shift Response</small>
             </button>
           </li>
@@ -676,7 +676,7 @@
                       <option value="value_conscious">Value Conscious</option>
                       <option value="deal_hunter">Deal Hunter (Promo-Only)</option>
                       <option value="content_driven">Content Driven</option>
-                      <option value="tier_flexible">Tier Flexible</option>
+                      <option value="tier_flexible">Channel Mix Flexible</option>
                       <option value="premium_seeker">Premium Seeker</option>
                       <option value="at_risk">At Risk (Lapsers)</option>
                     </select>
@@ -685,10 +685,10 @@
 
                                     <!-- Tier Selection -->
                   <div class="mb-4">
-                    <label class="form-label fw-semibold">Select Tier</label>
+                    <label class="form-label fw-semibold">Select Channel Group</label>
                     <select class="form-select" id="acq-tier-select">
-                      <option value="ad_supported">Ad-Lite ($5.99)</option>
-                      <option value="ad_free">Ad-Free ($9.99)</option>
+                      <option value="ad_supported">Mass Channel ($5.99)</option>
+                      <option value="ad_free">Prestige Channel ($9.99)</option>
                     </select>
                   </div>
 
@@ -717,7 +717,7 @@
                       <strong class="metric-value text-success" id="acq-impact">0%</strong>
                     </div>
                     <div class="metric-row">
-                      <span class="metric-label">Total New Subscribers</span>
+                      <span class="metric-label">Total New Customers</span>
                       <strong class="metric-value" id="acq-total-subs">0</strong>
                     </div>
                     <div class="metric-row">
@@ -740,7 +740,7 @@
                 <!-- Chart -->
                 <div class="glass-card">
                   <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="mb-0"><i class="bi bi-bar-chart-line me-2"></i>Projected New Subscribers by Cohort</h5>
+                    <h5 class="mb-0"><i class="bi bi-bar-chart-line me-2"></i>Projected New Customers by Cohort</h5>
                     <div class="form-check form-switch">
                       <input class="form-check-input" type="checkbox" id="acq-show-ci" checked>
                       <label class="form-check-label small" for="acq-show-ci">Show 95% CI</label>
@@ -804,7 +804,7 @@
                   <!-- Model Description -->
                   <div class="alert alert-primary mb-3">
                     <h6 class="alert-heading"><i class="bi bi-info-circle me-2"></i>Model 1: Acquisition Elasticity</h6>
-                    <p class="mb-2"><strong>What it captures:</strong> How new subscriber sign-ups respond to different prices and promotional offers</p>
+                    <p class="mb-2"><strong>What it captures:</strong> How new customer sign-ups respond to different prices and promotional offers</p>
                     <p class="mb-0"><strong>Key Insight:</strong> Loyal fans join regardless of price. Budget-conscious users drop off sharply when prices increase.</p>
                   </div>
 
@@ -856,7 +856,7 @@
                       <option value="value_conscious">Value Conscious - Moderate</option>
                       <option value="deal_hunter">Deal Hunter - Sharp Spike!</option>
                       <option value="content_driven">Content Driven - Conditional</option>
-                      <option value="tier_flexible">Tier Flexible</option>
+                      <option value="tier_flexible">Channel Mix Flexible</option>
                       <option value="premium_seeker">Premium Seeker - Gentle Slope</option>
                       <option value="at_risk">At Risk - Accelerating</option>
                     </select>
@@ -875,7 +875,7 @@
 
                   <!-- Tier Selection (Button Group) -->
                   <div class="mb-4">
-                    <label class="form-label fw-semibold">Current Tier Price</label>
+                    <label class="form-label fw-semibold">Current Channel Price</label>
                     <div class="d-flex gap-2">
                       <button class="btn btn-sm btn-outline-primary tier-btn active" data-price="5.99">$5.99</button>
                       <button class="btn btn-sm btn-outline-primary tier-btn" data-price="9.99">$9.99</button>
@@ -903,8 +903,8 @@
                 <div class="insight-box">
                   <div class="icon">⏱️</div>
                   <h5>Why Time-Lagged?</h5>
-                  <p class="mb-2">Subscribers don't cancel immediately. Some wait for billing cycle, others for promo expiration. Peak churn typically occurs <strong>8-12 weeks</strong> after a price increase.</p>
-                  <p class="mb-0 small"><strong>Revenue Note:</strong> The cumulative revenue line accumulates over time. With extreme price increases or highly elastic cohorts (Deal Hunter), it can peak then decline as subscriber loss outweighs price gain.</p>
+                  <p class="mb-2">Customers don't cancel immediately. Some wait for billing cycle, others for promo expiration. Peak churn typically occurs <strong>8-12 weeks</strong> after a price increase.</p>
+                  <p class="mb-0 small"><strong>Revenue Note:</strong> The cumulative revenue line accumulates over time. With extreme price increases or highly elastic cohorts (Deal Hunter), it can peak then decline as customer loss outweighs price gain.</p>
                 </div>
               </div>
 
@@ -927,7 +927,7 @@
                   <!-- Summary Metrics -->
                   <div class="metric-display-card mb-3" style="background: rgba(99, 102, 241, 0.05); border-color: rgba(99, 102, 241, 0.2);">
                     <div class="metric-row">
-                      <span class="metric-label">Retained Subscribers (Week 24)</span>
+                      <span class="metric-label">Retained Customers (Week 24)</span>
                       <strong class="metric-value" id="churn-retained-subs">0</strong>
                     </div>
                     <div class="metric-row">
@@ -955,7 +955,7 @@
                     </div>
                     <div class="time-bar" style="background: rgba(239,68,68,0.2);">
                       <div class="fill" id="bar-0-4" style="width: 30%; background: var(--dplus-red);"></div>
-                      <span class="time-bar-label">Low initial impact - subscribers assess the change</span>
+                      <span class="time-bar-label">Low initial impact - customers assess the change</span>
                     </div>
                   </div>
 
@@ -966,7 +966,7 @@
                     </div>
                     <div class="time-bar" style="background: rgba(245,158,11,0.2);">
                       <div class="fill" id="bar-4-8" style="width: 50%; background: var(--dplus-orange);"></div>
-                      <span class="time-bar-label">Promo subscribers and casual viewers leave</span>
+                      <span class="time-bar-label">Promo customers and casual viewers leave</span>
                     </div>
                   </div>
 
@@ -988,7 +988,7 @@
                     </div>
                     <div class="time-bar" style="background: rgba(16,185,129,0.2);">
                       <div class="fill" id="bar-12plus" style="width: 35%; background: var(--dplus-green);"></div>
-                      <span class="time-bar-label">Remaining subscribers accept new price</span>
+                      <span class="time-bar-label">Remaining customers accept new price</span>
                     </div>
                   </div>
                 </div>
@@ -1040,14 +1040,14 @@
 
           </div>
 
-          <!-- TAB 3: Tier Migration -->
+          <!-- TAB 3: Channel Mix Migration -->
           <div class="tab-pane fade" id="migration-pane" role="tabpanel">
 
             <div class="row g-4">
               <!-- Left Column: Controls -->
               <div class="col-lg-5">
                 <div class="glass-card">
-                  <h5 class="mb-4"><i class="bi bi-sliders me-2"></i>Adjust Tier Prices</h5>
+                  <h5 class="mb-4"><i class="bi bi-sliders me-2"></i>Adjust Channel Group Prices</h5>
 
                   <!-- Cohort Selection -->
                   <div class="mb-4">
@@ -1058,16 +1058,16 @@
                       <option value="value_conscious">Value Conscious</option>
                       <option value="deal_hunter">Deal Hunter</option>
                       <option value="content_driven">Content Driven</option>
-                      <option value="tier_flexible">Tier Flexible - High Asymmetry!</option>
+                      <option value="tier_flexible">Channel Mix Flexible - High Asymmetry!</option>
                       <option value="premium_seeker">Premium Seeker - Upgrade-Willing</option>
                       <option value="at_risk">At Risk</option>
                     </select>
                     <small class="text-muted">See crossover point shift with different cohorts!</small>
                   </div>
 
-                                    <!-- Ad-Lite Price Slider -->
+                                    <!-- Mass Channel Price Slider -->
                   <div class="mb-4">
-                    <label class="form-label fw-semibold">Ad-Lite Price: <strong class="text-primary" id="mig-adlite-display">$5.99</strong></label>
+                    <label class="form-label fw-semibold">Mass Channel Price: <strong class="text-primary" id="mig-adlite-display">$5.99</strong></label>
                     <input type="range" class="price-slider" id="mig-adlite-slider" min="3.99" max="7.99" step="0.50" value="5.99">
                     <div class="d-flex justify-content-between mt-1 small text-muted">
                       <span>$3.99</span>
@@ -1075,9 +1075,9 @@
                     </div>
                   </div>
 
-                  <!-- Ad-Free Price Slider -->
+                  <!-- Prestige Channel Price Slider -->
                   <div class="mb-4">
-                    <label class="form-label fw-semibold">Ad-Free Price: <strong class="text-primary" id="mig-adfree-display">$9.99</strong></label>
+                    <label class="form-label fw-semibold">Prestige Channel Price: <strong class="text-primary" id="mig-adfree-display">$9.99</strong></label>
                     <input type="range" class="price-slider" id="mig-adfree-slider" min="6.99" max="12.99" step="0.50" value="9.99">
                     <div class="d-flex justify-content-between mt-1 small text-muted">
                       <span>$6.99</span>
@@ -1102,7 +1102,7 @@
                 <div class="insight-box">
                   <div class="icon">↔️</div>
                   <h5>Migration Dynamics</h5>
-                  <p class="mb-0">When the price gap narrows, more Ad-Lite subscribers upgrade. When it widens, more Ad-Free subscribers may downgrade or churn.</p>
+                  <p class="mb-0">When the price gap narrows, more Mass Channel customers upgrade. When it widens, more Prestige Channel customers may downgrade or churn.</p>
                 </div>
               </div>
 
@@ -1116,23 +1116,23 @@
                   </div>
                   <div id="sankey-diagram" style="width: 100%; height: 400px;"></div>
                   <div class="small text-muted mt-2">
-                    <i class="bi bi-info-circle me-1"></i>Flow width represents volume of subscribers. Blue = stay, Green = upgrade, Red = downgrade, Gray = churn.
+                    <i class="bi bi-info-circle me-1"></i>Flow width represents volume of customers. Blue = stay, Green = upgrade, Red = downgrade, Gray = churn.
                   </div>
                 </div>
 
-                <!-- Tier Distribution Flow -->
+                <!-- Channel Distribution Flow -->
                 <div class="glass-card mt-4">
-                  <h5 class="mb-4"><i class="bi bi-pie-chart me-2"></i>Projected Tier Distribution</h5>
+                  <h5 class="mb-4"><i class="bi bi-pie-chart me-2"></i>Projected Channel Distribution</h5>
 
                   <div class="migration-flow mb-4">
                     <div class="flow-box">
                       <div style="font-size: 2rem; font-weight: 700;" id="mig-adlite-pct">62%</div>
-                      <div style="color: rgba(255,255,255,0.6);">Ad-Lite</div>
+                      <div style="color: rgba(255,255,255,0.6);">Mass Channel</div>
                     </div>
                     <div class="flow-arrow" id="mig-arrow">→</div>
                     <div class="flow-box">
                       <div style="font-size: 2rem; font-weight: 700;" id="mig-adfree-pct">38%</div>
-                      <div style="color: rgba(255,255,255,0.6);">Ad-Free</div>
+                      <div style="color: rgba(255,255,255,0.6);">Prestige Channel</div>
                     </div>
                   </div>
 
@@ -1142,31 +1142,31 @@
                         <tr>
                           <th>Transition</th>
                           <th>Probability</th>
-                          <th>Subscribers</th>
+                          <th>Customers</th>
                           <th>Revenue Impact</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td>Ad-Lite → Ad-Free (Upgrade)</td>
+                          <td>Mass Channel → Prestige Channel (Upgrade)</td>
                           <td><strong id="mig-upgrade-pct">8.2%</strong></td>
                           <td id="mig-upgrade-subs">~850</td>
                           <td class="text-success" id="mig-upgrade-rev">+$2,550</td>
                         </tr>
                         <tr>
-                          <td>Ad-Free → Ad-Lite (Downgrade)</td>
+                          <td>Prestige Channel → Mass Channel (Downgrade)</td>
                           <td><strong id="mig-downgrade-pct">3.5%</strong></td>
                           <td id="mig-downgrade-subs">~420</td>
                           <td class="text-danger" id="mig-downgrade-rev">-$1,260</td>
                         </tr>
                         <tr>
-                          <td>Ad-Lite → Cancel</td>
+                          <td>Mass Channel → Cancel</td>
                           <td><strong id="mig-cancel-lite-pct">4.2%</strong></td>
                           <td id="mig-cancel-lite-subs">~430</td>
                           <td class="text-danger" id="mig-cancel-lite-rev">-$2,574</td>
                         </tr>
                         <tr>
-                          <td>Ad-Free → Cancel</td>
+                          <td>Prestige Channel → Cancel</td>
                           <td><strong id="mig-cancel-free-pct">3.8%</strong></td>
                           <td id="mig-cancel-free-subs">~460</td>
                           <td class="text-danger" id="mig-cancel-free-rev">-$4,134</td>
@@ -1176,9 +1176,9 @@
                   </div>
                 </div>
 
-                <!-- Tier Mix Chart -->
+                <!-- Channel Mix Chart -->
                 <div class="glass-card mt-4">
-                  <h5 class="mb-3">Tier Mix Over Time</h5>
+                  <h5 class="mb-3">Channel Mix Over Time</h5>
                   <div style="position: relative; height: 300px;">
                     <canvas id="migration-chart-simple"></canvas>
                   </div>
@@ -1196,7 +1196,7 @@
                 <div class="glass-card">
                   <!-- Model Description -->
                   <div class="alert alert-primary mb-3">
-                    <h6 class="alert-heading"><i class="bi bi-info-circle me-2"></i>Model 3: Tier Migration & Mix-Shift</h6>
+                    <h6 class="alert-heading"><i class="bi bi-info-circle me-2"></i>Model 3: Channel Mix Migration & Mix-Shift</h6>
                     <p class="mb-2"><strong>What it captures:</strong> How customers switch between subscription tiers based on price differences and promotional incentives</p>
                     <p class="mb-0"><strong>Decision Takeaway:</strong> Find the smallest price gap that drives upgrades to premium tiers without causing excessive downgrades or cancellations.</p>
                   </div>
@@ -1212,7 +1212,7 @@
                     <div class="d-flex align-items-center justify-content-between">
                       <div>
                         <i class="bi bi-arrow-right-circle me-2"></i>
-                        <strong>Deep Dive:</strong> Explore tier migration patterns and transition matrices
+                        <strong>Deep Dive:</strong> Explore channel mix migration patterns and transition matrices
                       </div>
                       <button class="btn btn-primary btn-sm" onclick="navigateToSegments('migration')">
                         <i class="bi bi-arrows-angle-expand me-1"></i>
@@ -1270,7 +1270,7 @@
                     <option value="revenue-max" selected>Revenue Maximization</option>
                     <option value="growth-max">Growth Maximization</option>
                     <option value="churn-capped">Churn-Capped (Retention)</option>
-                    <option value="mix-targeted">Mix-Shift (Tier Optimization)</option>
+                    <option value="mix-targeted">Mix-Shift (Channel Optimization)</option>
                   </select>
                   <div class="small text-muted mt-1" id="objective-description">
                     Maximizes revenue and ARPU with acceptable churn levels
@@ -1316,7 +1316,7 @@
             </button>
           </div>
 
-          <!-- New Tier Warning (shown only for new tier scenarios) -->
+          <!-- New Channel Group Warning (shown only for new tier scenarios) -->
           <div id="new-tier-warning" style="display: none;">
             <!-- Will be populated if scenario introduces new tier -->
           </div>
@@ -1341,10 +1341,10 @@
             <div class="col-md-6">
               <div class="card">
                 <div class="card-header">
-                  <h4 class="h6 mb-0">Subscriber Impact</h4>
+                  <h4 class="h6 mb-0">Customer Impact</h4>
                 </div>
                 <div class="card-body">
-                  <canvas id="subscriber-chart-models"></canvas>
+                  <canvas id="customer-chart-models"></canvas>
                 </div>
               </div>
             </div>
@@ -1413,13 +1413,13 @@
             </div>
           </div>
 
-          <!-- Migration: Tier Transition Matrix -->
+          <!-- Migration: Channel Transition Matrix -->
           <div id="migration-results-detail" class="mt-4" style="display: none;">
             <div class="card">
               <div class="card-header bg-success-subtle">
                 <h5 class="h6 mb-0">
                   <i class="bi bi-table me-2"></i>
-                  Tier Transition Matrix (Δ vs baseline)
+                  Channel Transition Matrix (Δ vs baseline)
                 </h5>
               </div>
               <div class="card-body">
@@ -1458,7 +1458,7 @@
                     data-bs-custom-class="ml-popover"
                     data-bs-html="true"
                     data-bs-title="<i class='bi bi-cpu me-2'></i>ML Methodology: Elasticity Analysis"
-                    data-bs-content="<strong>Demand Curve Model:</strong><br>Q = Q₀ × (P/P₀)^ε<br>Non-linear demand function based on constant elasticity<br><br><strong>Segmentation:</strong><br>• Tenure-based cohorts (0-3mo, 3-12mo, 12+mo)<br>• Age demographics<br>• Device type<br>• Channel acquisition<br><br><strong>Heatmap Algorithm:</strong><br>Hierarchical clustering of elasticity coefficients across segments using Ward's method<br><br><strong>Cross-Elasticity:</strong><br>Measures tier substitution effects using multivariate regression<br><br><strong>Feature Engineering:</strong><br>• Lagged price variables (1-week, 4-week)<br>• Lagged subscriber metrics<br>• Promotional flags<br>• Content score (releases - removals)">
+                    data-bs-content="<strong>Demand Curve Model:</strong><br>Q = Q₀ × (P/P₀)^ε<br>Non-linear demand function based on constant elasticity<br><br><strong>Segmentation:</strong><br>• Tenure-based cohorts (0-3mo, 3-12mo, 12+mo)<br>• Age demographics<br>• Device type<br>• Channel acquisition<br><br><strong>Heatmap Algorithm:</strong><br>Hierarchical clustering of elasticity coefficients across segments using Ward's method<br><br><strong>Cross-Elasticity:</strong><br>Measures tier substitution effects using multivariate regression<br><br><strong>Feature Engineering:</strong><br>• Lagged price variables (1-week, 4-week)<br>• Lagged customer metrics<br>• Promotional flags<br>• Content score (releases - removals)">
               <i class="bi bi-info-circle text-primary"></i>
             </button>
           </h2>
@@ -1501,7 +1501,7 @@
                   data-bs-custom-class="ml-popover"
                   data-bs-html="true"
                   data-bs-title="<i class='bi bi-cpu me-2'></i>ML Methodology: Multi-Scenario Comparison"
-                  data-bs-content="<strong>Algorithm:</strong> Pareto optimization and multi-objective ranking<br><br><strong>Metrics Normalized:</strong><br>• Revenue impact (% change)<br>• Subscriber growth (% change)<br>• Churn rate (% change)<br>• ARPU (% change)<br>• Customer LTV<br><br><strong>Ranking Method:</strong><br>Weighted scoring based on business priorities<br><br><strong>Radar Chart:</strong><br>5-dimensional representation using min-max normalization<br><br><strong>Trade-off Analysis:</strong><br>Scatter plot showing revenue vs. growth with Pareto frontier<br><br><strong>Sensitivity:</strong> Monte Carlo simulation with 10,000 iterations per scenario">
+                  data-bs-content="<strong>Algorithm:</strong> Pareto optimization and multi-objective ranking<br><br><strong>Metrics Normalized:</strong><br>• Revenue impact (% change)<br>• Customer growth (% change)<br>• Churn rate (% change)<br>• ARPU (% change)<br>• Customer LTV<br><br><strong>Ranking Method:</strong><br>Weighted scoring based on business priorities<br><br><strong>Radar Chart:</strong><br>5-dimensional representation using min-max normalization<br><br><strong>Trade-off Analysis:</strong><br>Scatter plot showing revenue vs. growth with Pareto frontier<br><br><strong>Sensitivity:</strong> Monte Carlo simulation with 10,000 iterations per scenario">
             <i class="bi bi-info-circle text-primary"></i>
           </button>
         </h2>
@@ -1576,10 +1576,10 @@
         <!-- Control Panel -->
         <div class="row g-3 mb-4">
           <div class="col-md-4">
-            <label class="form-label fw-bold">Tier</label>
+            <label class="form-label fw-bold">Channel Group</label>
             <select id="segment-tier-select" class="form-select">
-              <option value="ad_supported">Ad-Lite</option>
-              <option value="ad_free" selected>Ad-Free</option>
+              <option value="ad_supported">Mass Channel</option>
+              <option value="ad_free" selected>Prestige Channel</option>
             </select>
           </div>
           <div class="col-md-4">
@@ -1661,7 +1661,7 @@
           <div id="3axis-view" class="chart-container" style="display: none;">
             <h3 class="h6 mb-3">3-Axis Elasticity Visualization</h3>
             <p class="text-muted small">
-              Circle size represents subscriber count. Click cohorts to explore details.
+              Circle size represents customer count. Click cohorts to explore details.
             </p>
             <div id="three-axis-radial-viz"></div>
             <div class="mt-3">
@@ -1711,17 +1711,17 @@
             </select>
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-bold">Tier</label>
+            <label class="form-label fw-bold">Channel Group</label>
             <select id="compare-tier-select" class="form-select">
-              <option value="ad_supported">Ad-Lite</option>
-              <option value="ad_free" selected>Ad-Free</option>
+              <option value="ad_supported">Mass Channel</option>
+              <option value="ad_free" selected>Prestige Channel</option>
             </select>
           </div>
           <div class="col-md-4">
             <label class="form-label fw-bold">Sort By</label>
             <select id="compare-sort-select" class="form-select">
               <option value="elasticity">Elasticity</option>
-              <option value="subscribers">Subscribers</option>
+              <option value="customers">Customers</option>
               <option value="churn">Churn Rate</option>
               <option value="arpu">ARPU</option>
             </select>
@@ -1809,7 +1809,7 @@
                     <tr>
                       <th>Date</th>
                       <th>Event Type</th>
-                      <th>Tier</th>
+                      <th>Channel Group</th>
                       <th>Price Change</th>
                       <th>Promo</th>
                       <th>Notes</th>
@@ -1905,7 +1905,7 @@
             <button class="btn btn-sm btn-outline-secondary suggested-query" disabled>Interpret the current scenario results and trade-offs</button>
             <button class="btn btn-sm btn-outline-secondary suggested-query" disabled>Suggest a scenario to maximize revenue with churn under 5%</button>
             <button class="btn btn-sm btn-outline-secondary suggested-query" disabled>Explain the demand curve chart for the current tier</button>
-            <button class="btn btn-sm btn-outline-secondary suggested-query" disabled>Show high-churn segments in the Ad-Lite tier</button>
+            <button class="btn btn-sm btn-outline-secondary suggested-query" disabled>Show high-churn segments in the Mass Channel tier</button>
           </div>
         </div>
       </div>
@@ -1936,7 +1936,7 @@
 
             <!-- Tier Selection (readonly) -->
             <div class="mb-3">
-              <label class="form-label fw-bold">Tier</label>
+              <label class="form-label fw-bold">Channel Group</label>
               <input type="text" class="form-control" id="edit-tier" readonly>
             </div>
 
@@ -2030,9 +2030,9 @@
         <div class="modal-body">
           <h6 class="mb-3"><i class="bi bi-database me-2"></i> Data Sources</h6>
           <ul>
-            <li><strong>subscribers.csv</strong> - 50,000 subscriber records (synthetic data)</li>
-            <li><strong>weekly_aggregated.csv</strong> - 471 weekly KPI snapshots by tier</li>
-            <li><strong>pricing_history.csv</strong> - Historical pricing and promotions</li>
+            <li><strong>customers.csv</strong> - 50,000 customer records (synthetic data)</li>
+            <li><strong>channel_weekly.csv</strong> - 471 weekly KPI snapshots by tier</li>
+            <li><strong>price_calendar.csv</strong> - Historical pricing and promotions</li>
           </ul>
 
           <h6 class="mb-3 mt-4"><i class="bi bi-graph-up me-2"></i> KPI Formulas</h6>
@@ -2040,8 +2040,8 @@
           <div class="card mb-3">
             <div class="card-header"><strong>Average Revenue Per User (ARPU)</strong></div>
             <div class="card-body">
-              <code>ARPU = Total Revenue / Active Subscribers</code>
-              <p class="small text-muted mt-2 mb-0">Calculated per tier, weighted by subscriber count</p>
+              <code>ARPU = Total Revenue / Active Customers</code>
+              <p class="small text-muted mt-2 mb-0">Calculated per tier, weighted by customer count</p>
             </div>
           </div>
 
@@ -2056,7 +2056,7 @@
           <div class="card mb-3">
             <div class="card-header"><strong>Churn Rate</strong></div>
             <div class="card-body">
-              <code>Monthly Churn = Churned Subscribers / Active Subscribers (30-day window)</code>
+              <code>Monthly Churn = Churned Customers / Active Customers (30-day window)</code>
               <p class="small text-muted mt-2 mb-0">Smoothed with 90-day moving average</p>
             </div>
           </div>
@@ -2104,19 +2104,19 @@
           <table class="table table-sm">
             <thead class="table-light">
               <tr>
-                <th>Tier</th>
+                <th>Channel Group</th>
                 <th>Base Elasticity</th>
                 <th>Source</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Ad-Lite</td>
+                <td>Mass Channel</td>
                 <td><strong>-2.1</strong></td>
                 <td>Most price-sensitive (value seekers)</td>
               </tr>
               <tr>
-                <td>Ad-Free</td>
+                <td>Prestige Channel</td>
                 <td><strong>-1.7</strong></td>
                 <td>Moderately sensitive (quality conscious)</td>
               </tr>
@@ -2161,7 +2161,7 @@
               </ul>
 
               <p class="small text-muted mt-3 mb-0">
-                <strong>Why Poisson?</strong> Subscriber counts are whole numbers (0, 1, 2...). This statistical method naturally fits count data and auto-adjusts as volumes change.
+                <strong>Why Poisson?</strong> Customer counts are whole numbers (0, 1, 2...). This statistical method naturally fits count data and auto-adjusts as volumes change.
               </p>
             </div>
           </div>
@@ -2190,7 +2190,7 @@
         </div>
         <div class="modal-body">
           <h6 class="mb-3"><i class="bi bi-diagram-3 me-2"></i> Churn Model</h6>
-          <p>Churn elasticity models how price increases drive subscriber cancellations over time.</p>
+          <p>Churn elasticity models how price increases drive customer cancellations over time.</p>
 
           <div class="card mb-3">
             <div class="card-header "><strong>Churn Formula</strong></div>
@@ -2239,10 +2239,10 @@
           <h6 class="mb-3 mt-4"><i class="bi bi-people me-2"></i> Cohort-Specific Churn</h6>
           <p>Different customer segments have different churn sensitivities:</p>
           <ul>
-            <li><strong>New subscribers (0-6 months):</strong> 2.5× baseline churn elasticity</li>
+            <li><strong>New customers (0-6 months):</strong> 2.5× baseline churn elasticity</li>
             <li><strong>Mid-tenure (6-18 months):</strong> 1.0× baseline</li>
             <li><strong>Loyal (18+ months):</strong> 0.5× baseline (more forgiving)</li>
-            <li><strong>Bundle subscribers:</strong> 0.3× baseline (highest retention)</li>
+            <li><strong>Bundle customers:</strong> 0.3× baseline (highest retention)</li>
           </ul>
 
           <h6 class="mb-3 mt-4"><i class="bi bi-shield-check me-2"></i> Retention Tactics</h6>
@@ -2282,7 +2282,7 @@
 
           <div class="alert alert-info mt-3">
             <i class="bi bi-info-circle me-2"></i>
-            <strong>Data Source:</strong> Churn patterns calibrated from weekly_aggregated.csv historical churn rates and industry research.
+            <strong>Data Source:</strong> Churn patterns calibrated from channel_weekly.csv historical churn rates and industry research.
           </div>
         </div>
         <div class="modal-footer">
@@ -2292,26 +2292,26 @@
     </div>
   </div>
 
-  <!-- Step 5: Tier Migration -->
+  <!-- Step 5: Channel Mix Migration -->
   <div class="modal fade" id="methodology-modal-step5" tabindex="-1" aria-labelledby="methodology-modal-step5-label" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="methodology-modal-step5-label">
-            <i class="bi bi-calculator me-2"></i> Methodology: Tier Migration
+            <i class="bi bi-calculator me-2"></i> Methodology: Channel Mix Migration
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <h6 class="mb-3"><i class="bi bi-arrow-left-right me-2"></i> Migration Model</h6>
-          <p>Models subscriber movement between pricing tiers when relative prices change.</p>
+          <p>Models customer movement between channel groups when relative prices change.</p>
 
           <div class="card mb-3">
             <div class="card-header "><strong>Migration Formula</strong></div>
             <div class="card-body">
               <code>Migration Rate = Base Rate × Price Gap Factor × Elasticity</code>
               <p class="small text-muted mt-2 mb-0">
-                Where <strong>Price Gap</strong> = (Higher Tier Price - Lower Tier Price) / Lower Tier Price
+                Where <strong>Price Gap</strong> = (Higher Channel Price - Lower Channel Price) / Lower Tier Price
               </p>
             </div>
           </div>
@@ -2319,7 +2319,7 @@
           <h6 class="mb-3 mt-4"><i class="bi bi-arrows-move me-2"></i> Migration Patterns</h6>
 
           <div class="card mb-3">
-            <div class="card-header "><strong>Downgrade Triggers (Ad-Free → Ad-Lite)</strong></div>
+            <div class="card-header "><strong>Downgrade Triggers (Prestige Channel → Mass Channel)</strong></div>
             <div class="card-body">
               <ul class="mb-0">
                 <li>Base downgrade rate: <strong>2-5% monthly</strong></li>
@@ -2330,7 +2330,7 @@
           </div>
 
           <div class="card mb-3">
-            <div class="card-header "><strong>Upgrade Triggers (Ad-Lite → Ad-Free)</strong></div>
+            <div class="card-header "><strong>Upgrade Triggers (Mass Channel → Prestige Channel)</strong></div>
             <div class="card-body">
               <ul class="mb-0">
                 <li>Base upgrade rate: <strong>3-7% monthly</strong></li>
@@ -2352,7 +2352,7 @@
           <h6 class="mb-3 mt-4"><i class="bi bi-bezier2 me-2"></i> Elasticity Cross-Effects</h6>
           <p>Migration is influenced by relative elasticities:</p>
           <code class="d-block p-2 ">
-            Cross-Elasticity = -0.5 × (Tier A Elasticity - Tier B Elasticity)
+            Cross-Elasticity = -0.5 × (Channel A Elasticity - Channel B Elasticity)
           </code>
           <p class="small text-muted mt-2">Higher elasticity differential = more migration</p>
 
@@ -2367,11 +2367,11 @@
               <p><strong>Execution:</strong> Runs in browser via <strong>Pyodide</strong> (Python + NumPy)</p>
               <p><strong>Outputs:</strong> Migration probability matrix across all tier pairs</p>
 
-              <p class="mb-2 mt-3"><strong>Supported Tier Structures:</strong></p>
+              <p class="mb-2 mt-3"><strong>Supported Channel Structures:</strong></p>
               <ul class="small">
-                <li><strong>2-Tier:</strong> Ad-Lite ↔ Ad-Free</li>
-                <li><strong>3-Tier Bundle:</strong> Ad-Lite, Ad-Free, Bundle (Discovery+ + Max)</li>
-                <li><strong>3-Tier Basic:</strong> Basic, Ad-Lite, Ad-Free</li>
+                <li><strong>2-Group:</strong> Mass Channel ↔ Prestige Channel</li>
+                <li><strong>3-Group Bundle:</strong> Mass Channel, Prestige Channel, Bundle (Supergoop + Partner)</li>
+                <li><strong>3-Group Basic:</strong> Basic, Mass Channel, Prestige Channel</li>
               </ul>
 
               <p class="mb-2 mt-3"><strong>Sample Coefficients (3-Tier Bundle):</strong></p>
@@ -2390,7 +2390,7 @@
 
           <div class="alert alert-info mt-3">
             <i class="bi bi-lightbulb me-2"></i>
-            <strong>Calibration:</strong> Migration rates calibrated from historical subscriber flow data in subscribers.csv (tier_previous field).
+            <strong>Calibration:</strong> Migration rates calibrated from historical customer flow data in customers.csv (tier_previous field).
           </div>
         </div>
         <div class="modal-footer">
@@ -2450,7 +2450,7 @@
                 <li><strong>Content-anchored viewers:</strong> Watch specific genres only</li>
                 <li><strong>Promo-only users:</strong> Wait for deals, cancel after</li>
                 <li><strong>Binge-then-churn cyclers:</strong> Subscribe for show releases</li>
-                <li><strong>Steady-state subscribers:</strong> Consistent usage patterns</li>
+                <li><strong>Steady-state customers:</strong> Consistent usage patterns</li>
               </ul>
             </div>
           </div>
@@ -2460,7 +2460,7 @@
             <div class="card-body">
               <code>Segment Elasticity = Base Tier Elasticity × Axis1 Modifier × Axis2 Modifier × Axis3 Modifier</code>
               <p class="small text-muted mt-3 mb-0">
-                <strong>Example:</strong> Ad-Lite promo-driven price-sensitive switcher:<br>
+                <strong>Example:</strong> Mass Channel promo-driven price-sensitive switcher:<br>
                 -2.1 (base) × 1.4 (promo) × 1.3 (downgrader) × 1.2 (switcher) = <strong>-4.55</strong> (highly elastic)
               </p>
             </div>
@@ -2468,7 +2468,7 @@
 
           <h6 class="mb-3 mt-4"><i class="bi bi-table me-2"></i> Data Sources</h6>
           <ul>
-            <li><strong>customer_segments.csv:</strong> 375 cohort definitions with characteristics</li>
+            <li><strong>segments.csv:</strong> 375 cohort definitions with characteristics</li>
             <li><strong>segment_kpis.csv:</strong> Historical performance by cohort</li>
             <li><strong>segment_elasticity.json:</strong> Calibrated elasticity parameters</li>
           </ul>
@@ -2541,7 +2541,7 @@
           <h6 class="mb-3 mt-4" style="color: #6366f1;"><i class="bi bi-funnel me-2"></i> Filtering & Aggregation</h6>
           <p>Analysis supports multiple filter combinations:</p>
           <ul>
-            <li><strong>By Tier:</strong> Compare within Ad-Lite or ad-free tiers</li>
+            <li><strong>By Tier:</strong> Compare within Mass Channel or ad-free tiers</li>
             <li><strong>By Tenure:</strong> New (0-6mo), mid-tenure (6-18mo), loyal (18+mo)</li>
             <li><strong>By Engagement:</strong> Heavy users (>20hr/month), light users (<5hr/month)</li>
             <li><strong>By Risk:</strong> High churn risk (>10% monthly), stable (<3% monthly)</li>
@@ -2574,7 +2574,7 @@
   <!-- Footer -->
   <footer class="container my-5 text-center text-muted">
     <small>
-      Streaming Service Price Elasticity POC -  |
+      Supergoop Seasonal Promotion POC - |
       Confidential & Proprietary
     </small>
   </footer>
@@ -2638,7 +2638,7 @@
                     </span>
                     <span class="steps-table-body">
                       <strong>Current State Overview</strong>
-                      <span class="text-muted">Before exploring price elasticity, let's understand our current pricing tiers and key performance metrics.</span>
+                      <span class="text-muted">Before exploring price elasticity, let's understand our current channel groups and key performance metrics.</span>
                     </span>
                     <span class="steps-table-rfp">Slide 9: We lock down the data and KPI definitions first, so pricing decisions are based on consistent inputs.</span>
                   </button>
@@ -2649,7 +2649,7 @@
                     </span>
                     <span class="steps-table-body">
                       <strong>Data Explorer</strong>
-                      <span class="text-muted">Explore the raw datasets that power our price elasticity models. Browse through subscriber data, segments, and more.</span>
+                      <span class="text-muted">Explore the raw datasets that power our price elasticity models. Browse through customer data, segments, and more.</span>
                     </span>
                     <span class="steps-table-rfp">Slide 10: We build one “source of truth” panel so all models use the same price and promo history.</span>
                   </button>
@@ -2660,7 +2660,7 @@
                     </span>
                     <span class="steps-table-body">
                       <strong>Event Calendar</strong>
-                      <span class="text-muted">Track important events and their impact on business metrics. Understand how external factors influence subscriber behavior.</span>
+                      <span class="text-muted">Track important events and their impact on business metrics. Understand how external factors influence customer behavior.</span>
                     </span>
                     <span class="steps-table-rfp">Slide 12: We keep the model grounded by tying results back to real price and promo events.</span>
                   </button>
@@ -2684,7 +2684,7 @@
                       <strong>Segment Elasticity Comparison</strong>
                       <span class="text-muted">Compare price elasticity across different customer segments. Identify which segments are most and least price-sensitive.</span>
                     </span>
-                    <span class="steps-table-rfp">Slide 14: We model elasticity as a linked system because price and promotions affect acquisition, churn, and tier-mix in fundamentally different ways.</span>
+                    <span class="steps-table-rfp">Slide 14: We model elasticity as a linked system because price and promotions affect acquisition, churn, and channel-mix in fundamentally different ways.</span>
                   </button>
                   <button class="steps-table-row" type="button" data-step="6" style="--step-index: 6;">
                     <span class="steps-table-step">
@@ -2693,7 +2693,7 @@
                     </span>
                     <span class="steps-table-body">
                       <strong>Acquisition Elasticity</strong>
-                      <span class="text-muted">Model how price changes affect new subscriber acquisition. Simulate scenarios and analyze impacts on sign-up rates.</span>
+                      <span class="text-muted">Model how price changes affect new customer acquisition. Simulate scenarios and analyze impacts on sign-up rates.</span>
                     </span>
                     <span class="steps-table-rfp">Slide 15: We first quantify how acquisition responds at discrete price points so gross adds can be forecast confidently for candidate moves.</span>
                   </button>
@@ -2704,7 +2704,7 @@
                     </span>
                     <span class="steps-table-body">
                       <strong>Churn Elasticity</strong>
-                      <span class="text-muted">Understand how price increases drive subscriber churn. Model time-lagged effects and retention patterns.</span>
+                      <span class="text-muted">Understand how price increases drive customer churn. Model time-lagged effects and retention patterns.</span>
                     </span>
                     <span class="steps-table-rfp">Slide 16: We then model churn as a lagged payback curve so promo roll-offs and delayed risk are visible before decisions are approved.</span>
                   </button>
@@ -2714,10 +2714,10 @@
                       <span class="steps-table-step-label">Step 8</span>
                     </span>
                     <span class="steps-table-body">
-                      <strong>Tier Migration</strong>
-                      <span class="text-muted">Model subscriber movement between pricing tiers. Analyze upgrade and downgrade patterns based on price gaps.</span>
+                      <strong>Channel Mix Migration</strong>
+                      <span class="text-muted">Model customer movement between channel groups. Analyze upgrade and downgrade patterns based on price gaps.</span>
                     </span>
-                    <span class="steps-table-rfp">Slide 17: Tier migration is modelled as a tier-gap response, so upgrades, downgrades, and mix-shift are forecast at implementable price differences.</span>
+                    <span class="steps-table-rfp">Slide 17: Channel mix migration is modeled as a channel-gap response, so upgrades, downgrades, and mix-shift are forecast at implementable price differences.</span>
                   </button>
                   <button class="steps-table-row" type="button" data-step="9" style="--step-index: 9;">
                     <span class="steps-table-step">
